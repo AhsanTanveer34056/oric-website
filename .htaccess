@@ -1,0 +1,21 @@
+ErrorDocument 404 /oric-website/404.php
+
+Options -Indexes
+
+# Block dotfiles (.env, .git, .htaccess itself peeking from parent)
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Block sensitive file extensions
+<FilesMatch "\.(env|log|sql|sh|bak|conf|ini|lock|json|md|xml|yml|yaml)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Block direct browser access to the includes/ directory
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^includes/ - [F,L]
+</IfModule>

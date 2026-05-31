@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 140" role="img" aria-label="UAF ORIC Logo">
+
+  <!--
+    SVG font metrics for Arial Black 72px (browser-rendered):
+      O ≈ 61px  |  R ≈ 59px  |  I ≈ 25px  |  C ≈ 59px
+      ORIC visual width ≈ 204px  (text starts x=8, ends ≈ x=212)
+      "I" centre ≈ x=8 + 61 + 59 + 12 = 140
+    Divider: x=232  (20px gap)
+    Right text: x=248
+  -->
+
+  <!-- ══ ORIC ══ -->
+  <text x="8" y="96"
+        font-family="'Arial Black','Arial Bold',Arial,sans-serif"
+        font-size="72"
+        font-weight="900"
+        fill="#1a7a34">ORIC</text>
+
+  <!-- ══ LEAF — realistic grey leaf above "I" (centre x≈140) ══ -->
+  <g transform="translate(140,2) rotate(-12)">
+    <!-- leaf blade — elongated oval, pointed at tip -->
+    <path d="M0,0
+             C11,-4 18,8  15,25
+             C12,38  4,44  0,43
+             C-4,44 -12,38 -15,25
+             C-18,8 -11,-4  0,0 Z"
+          fill="#919e91"/>
+    <!-- midrib vein -->
+    <line x1="0"  y1="1"  x2="-1" y2="41"
+          stroke="#c2cfc2" stroke-width="1" stroke-linecap="round"/>
+    <!-- side veins -->
+    <line x1="-1" y1="11" x2="-8"  y2="19" stroke="#c2cfc2" stroke-width="0.6" opacity="0.75"/>
+    <line x1="-1" y1="21" x2="-10" y2="29" stroke="#c2cfc2" stroke-width="0.6" opacity="0.75"/>
+    <line x1="-1" y1="31" x2="-8"  y2="38" stroke="#c2cfc2" stroke-width="0.5" opacity="0.6"/>
+    <line x1="-1" y1="11" x2=" 6"  y2="19" stroke="#c2cfc2" stroke-width="0.6" opacity="0.75"/>
+    <line x1="-1" y1="21" x2=" 8"  y2="29" stroke="#c2cfc2" stroke-width="0.6" opacity="0.75"/>
+    <line x1="-1" y1="31" x2=" 6"  y2="38" stroke="#c2cfc2" stroke-width="0.5" opacity="0.6"/>
+  </g>
+  <!-- stem — from leaf base down to top of "I" -->
+  <path d="M133,48 C135,58 138,66 140,74"
+        stroke="#919e91" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+  <!-- ══ VERTICAL DIVIDER BAR (20px after ORIC visual end ≈212) ══ -->
+  <rect x="232" y="4" width="4" height="104" rx="1" fill="#111827"/>
+
+  <!-- ══ RIGHT TEXT (starts x=248) ══ -->
+
+  <!-- Line 1: small label -->
+  <text x="248" y="28"
+        font-family="Arial,sans-serif"
+        font-size="15.5"
+        font-weight="700"
+        fill="#111827"
+        letter-spacing="0.5">OFFICE OF RESEARCH,</text>
+
+  <!-- Line 2: dominant headline -->
+  <text x="246" y="72"
+        font-family="'Arial Black','Arial Bold',Arial,sans-serif"
+        font-size="40"
+        font-weight="900"
+        fill="#111827"
+        letter-spacing="0.3">INNOVATION</text>
+
+  <!-- Line 3: small label -->
+  <text x="248" y="100"
+        font-family="Arial,sans-serif"
+        font-size="15.5"
+        font-weight="700"
+        fill="#111827"
+        letter-spacing="0.5">&amp; COMMERCIALIZATION</text>
+
+  <!-- ══ TAGLINE ══ -->
+  <line x1="8" y1="119" x2="92" y2="119"
+        stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="100" y="130"
+        font-family="Georgia,'Times New Roman',serif"
+        font-size="15.5"
+        font-style="italic"
+        font-weight="700"
+        fill="#111827">Transforming Concepts Into Impacts</text>
+
+</svg>

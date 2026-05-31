@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 90" width="520" height="90">
+  <defs>
+    <!-- Dark green gradient matching website primary colors -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </linearGradient>
+    <!-- Subtle highlight for ORIC letters -->
+    <linearGradient id="oricGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="520" height="90" fill="url(#bgGrad)"/>
+  <!-- Subtle top highlight strip -->
+  <rect width="520" height="3" fill="#15803d" opacity="0.6"/>
+  <!-- Bottom accent line (matches website green accent) -->
+  <rect y="87" width="520" height="3" fill="#4ade80"/>
+
+  <!-- ── ORIC large text ── -->
+  <text x="14" y="70"
+        font-family="'Arial Black', Arial, sans-serif"
+        font-size="62"
+        font-weight="900"
+        fill="url(#oricGrad)"
+        letter-spacing="2"
+        opacity="0.95">ORIC</text>
+
+  <!-- ── Leaf / sprout above the I ── -->
+  <!-- Stem -->
+  <line x1="107" y1="18" x2="107" y2="10" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+  <!-- Left leaf -->
+  <path d="M107 14 C103 10 97 11 98 16 C99 20 105 19 107 14Z" fill="#4ade80"/>
+  <!-- Right leaf -->
+  <path d="M107 14 C111 10 117 11 116 16 C115 20 109 19 107 14Z" fill="#86efac"/>
+  <!-- Tip dot -->
+  <circle cx="107" cy="9" r="2" fill="#4ade80"/>
+
+  <!-- ── Vertical divider ── -->
+  <line x1="162" y1="12" x2="162" y2="78" stroke="white" stroke-width="1.2" opacity="0.35"/>
+
+  <!-- ── Right side text ── -->
+  <!-- "OFFICE OF RESEARCH," -->
+  <text x="174" y="32"
+        font-family="Arial, sans-serif"
+        font-size="11"
+        font-weight="600"
+        fill="white"
+        opacity="0.85"
+        letter-spacing="1.5">OFFICE OF RESEARCH,</text>
+
+  <!-- "INNOVATION" bold large -->
+  <text x="173" y="54"
+        font-family="'Arial Black', Arial, sans-serif"
+        font-size="22"
+        font-weight="900"
+        fill="white"
+        letter-spacing="1">INNOVATION</text>
+
+  <!-- "& COMMERCIALIZATION" -->
+  <text x="174" y="68"
+        font-family="Arial, sans-serif"
+        font-size="11"
+        font-weight="600"
+        fill="white"
+        opacity="0.85"
+        letter-spacing="1.2">&amp; COMMERCIALIZATION</text>
+
+  <!-- ── Tagline ── -->
+  <text x="174" y="82"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="10"
+        font-style="italic"
+        fill="#86efac"
+        opacity="0.9"
+        letter-spacing="0.5">Transforming Concepts Into Impacts</text>
+</svg>

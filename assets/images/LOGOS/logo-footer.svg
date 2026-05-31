@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 140" role="img" aria-label="UAF ORIC Logo">
+
+  <!--
+    Footer version — designed for dark green backgrounds.
+    Same layout as logo-navbar.svg but:
+      ORIC      → white
+      Right text → white / white-80%
+      Divider   → white 40% opacity
+      Leaf      → same grey (visible on dark bg)
+      Tagline   → accent green #86efac
+  -->
+
+  <!-- ══ ORIC ══ -->
+  <text x="8" y="96"
+        font-family="'Arial Black','Arial Bold',Arial,sans-serif"
+        font-size="72"
+        font-weight="900"
+        fill="#ffffff">ORIC</text>
+
+  <!-- ══ LEAF above "I" (centre x≈140) ══ -->
+  <g transform="translate(140,2) rotate(-12)">
+    <path d="M0,0
+             C11,-4 18,8  15,25
+             C12,38  4,44  0,43
+             C-4,44 -12,38 -15,25
+             C-18,8 -11,-4  0,0 Z"
+          fill="#a8b8a8"/>
+    <line x1="0"  y1="1"  x2="-1" y2="41" stroke="#d0ddd0" stroke-width="1"   stroke-linecap="round"/>
+    <line x1="-1" y1="11" x2="-8"  y2="19" stroke="#d0ddd0" stroke-width="0.6" opacity="0.75"/>
+    <line x1="-1" y1="21" x2="-10" y2="29" stroke="#d0ddd0" stroke-width="0.6" opacity="0.75"/>
+    <line x1="-1" y1="31" x2="-8"  y2="38" stroke="#d0ddd0" stroke-width="0.5" opacity="0.6"/>
+    <line x1="-1" y1="11" x2=" 6"  y2="19" stroke="#d0ddd0" stroke-width="0.6" opacity="0.75"/>
+    <line x1="-1" y1="21" x2=" 8"  y2="29" stroke="#d0ddd0" stroke-width="0.6" opacity="0.75"/>
+    <line x1="-1" y1="31" x2=" 6"  y2="38" stroke="#d0ddd0" stroke-width="0.5" opacity="0.6"/>
+  </g>
+  <path d="M133,48 C135,58 138,66 140,74"
+        stroke="#a8b8a8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+  <!-- ══ DIVIDER ══ -->
+  <rect x="232" y="4" width="3" height="104" rx="1" fill="white" opacity="0.35"/>
+
+  <!-- ══ RIGHT TEXT ══ -->
+  <text x="248" y="28"
+        font-family="Arial,sans-serif"
+        font-size="15.5"
+        font-weight="700"
+        fill="white"
+        opacity="0.80"
+        letter-spacing="0.5">OFFICE OF RESEARCH,</text>
+
+  <text x="246" y="72"
+        font-family="'Arial Black','Arial Bold',Arial,sans-serif"
+        font-size="40"
+        font-weight="900"
+        fill="white"
+        letter-spacing="0.3">INNOVATION</text>
+
+  <text x="248" y="100"
+        font-family="Arial,sans-serif"
+        font-size="15.5"
+        font-weight="700"
+        fill="white"
+        opacity="0.80"
+        letter-spacing="0.5">&amp; COMMERCIALIZATION</text>
+
+  <!-- ══ TAGLINE ══ -->
+  <line x1="8" y1="119" x2="92" y2="119"
+        stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.40"/>
+  <text x="100" y="130"
+        font-family="Georgia,'Times New Roman',serif"
+        font-size="15.5"
+        font-style="italic"
+        font-weight="700"
+        fill="#86efac">Transforming Concepts Into Impacts</text>
+
+</svg>

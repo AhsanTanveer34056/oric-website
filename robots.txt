@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Admin panel - do not index
+Disallow: /admin/
+
+# Private includes
+Disallow: /includes/
+Disallow: /storage/
+
+Sitemap: http://localhost/oric-website/sitemap.php
