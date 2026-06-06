@@ -3,15 +3,23 @@ $page_title = 'Research Centers';
 include '../includes/header.php';
 include '../includes/navbar.php';
 
-$defaultImg = '../assets/images/event-placeholder.svg';
+$centerImgPool = [
+    '../assets/images/events/conference-1.jpg',
+    '../assets/images/events/seminar-1.jpg',
+    '../assets/images/events/workshop-1.jpg',
+    '../assets/images/events/conference-2.jpg',
+    '../assets/images/events/seminar-2.jpg',
+    '../assets/images/events/workshop-2.jpg',
+];
+$defaultImg = $centerImgPool[0];
 
 $centers = [
-    ['name'=>'Center for Advanced Agricultural Research (CAAR)', 'focus'=>'Crop improvement, sustainable agriculture, precision farming', 'director'=>'Prof. Dr. Aslam Khan', 'facilities'=>'Greenhouses, Field labs, Climate chambers', 'image'=>$defaultImg, 'website'=>'', 'email'=>''],
-    ['name'=>'Center for Biotechnology & Genomics',              'focus'=>'Molecular breeding, genetic engineering, bioinformatics',   'director'=>'Dr. Sarah Ahmad',         'facilities'=>'DNA sequencing, PCR labs, Tissue culture',        'image'=>$defaultImg, 'website'=>'', 'email'=>''],
-    ['name'=>'Center for Food Security & Nutrition',             'focus'=>'Food processing, nutrition studies, value chain analysis',  'director'=>'Dr. Fatima Zahra',         'facilities'=>'Food processing units, Nutrition labs',           'image'=>$defaultImg, 'website'=>'', 'email'=>''],
-    ['name'=>'Center for Water Resources Management',            'focus'=>'Irrigation efficiency, water conservation, hydrology',      'director'=>'Dr. Tariq Mehmood',        'facilities'=>'Hydrology lab, Irrigation test beds',             'image'=>$defaultImg, 'website'=>'', 'email'=>''],
-    ['name'=>'Center for Livestock Development',                 'focus'=>'Animal health, breeding, nutrition, dairy technology',      'director'=>'Dr. Saima Akram',          'facilities'=>'Animal houses, Veterinary clinic, Dairy unit',    'image'=>$defaultImg, 'website'=>'', 'email'=>''],
-    ['name'=>'Center for Climate Change Studies',                'focus'=>'Climate modeling, adaptation strategies, carbon sequestration','director'=>'Dr. Imran Qureshi',     'facilities'=>'Climate data center, Weather stations',           'image'=>$defaultImg, 'website'=>'', 'email'=>''],
+    ['name'=>'Center for Advanced Agricultural Research (CAAR)', 'focus'=>'Crop improvement, sustainable agriculture, precision farming', 'director'=>'Prof. Dr. Aslam Khan', 'facilities'=>'Greenhouses, Field labs, Climate chambers', 'image'=>$centerImgPool[0], 'website'=>'', 'email'=>''],
+    ['name'=>'Center for Biotechnology & Genomics',              'focus'=>'Molecular breeding, genetic engineering, bioinformatics',   'director'=>'Dr. Sarah Ahmad',         'facilities'=>'DNA sequencing, PCR labs, Tissue culture',        'image'=>$centerImgPool[1], 'website'=>'', 'email'=>''],
+    ['name'=>'Center for Food Security & Nutrition',             'focus'=>'Food processing, nutrition studies, value chain analysis',  'director'=>'Dr. Fatima Zahra',         'facilities'=>'Food processing units, Nutrition labs',           'image'=>$centerImgPool[2], 'website'=>'', 'email'=>''],
+    ['name'=>'Center for Water Resources Management',            'focus'=>'Irrigation efficiency, water conservation, hydrology',      'director'=>'Dr. Tariq Mehmood',        'facilities'=>'Hydrology lab, Irrigation test beds',             'image'=>$centerImgPool[3], 'website'=>'', 'email'=>''],
+    ['name'=>'Center for Livestock Development',                 'focus'=>'Animal health, breeding, nutrition, dairy technology',      'director'=>'Dr. Saima Akram',          'facilities'=>'Animal houses, Veterinary clinic, Dairy unit',    'image'=>$centerImgPool[4], 'website'=>'', 'email'=>''],
+    ['name'=>'Center for Climate Change Studies',                'focus'=>'Climate modeling, adaptation strategies, carbon sequestration','director'=>'Dr. Imran Qureshi',     'facilities'=>'Climate data center, Weather stations',           'image'=>$centerImgPool[5], 'website'=>'', 'email'=>''],
 ];
 
 try {
@@ -22,15 +30,18 @@ try {
          ORDER BY sort_order ASC, name ASC"
     );
     if (!empty($rows)) {
-        $centers = array_map(function ($r) use ($defaultImg) {
+        $centerIdx = 0;
+        $centers = array_map(function ($r) use ($centerImgPool, &$centerIdx) {
+            $img = !empty($r['image'])
+                ? (strpos($r['image'], 'http') === 0 ? $r['image'] : '../storage/' . $r['image'])
+                : $centerImgPool[$centerIdx % count($centerImgPool)];
+            $centerIdx++;
             return [
                 'name'       => $r['name'],
                 'focus'      => $r['focus_areas'] ?: ($r['description'] ? substr($r['description'], 0, 100) : ''),
                 'director'   => $r['director'] ?? '',
                 'facilities' => $r['description'] ?? '',
-                'image'      => !empty($r['image'])
-                                    ? (strpos($r['image'], 'http') === 0 ? $r['image'] : '../storage/' . $r['image'])
-                                    : $defaultImg,
+                'image'      => $img,
                 'website'    => $r['website'] ?? '',
                 'email'      => $r['email'] ?? '',
                 'faculty'    => $r['faculty'] ?? '',

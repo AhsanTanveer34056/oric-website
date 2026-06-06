@@ -4,9 +4,9 @@ include '../includes/header.php';
 include '../includes/navbar.php';
 
 $fallback = [
-    ['title' => 'ORIC Annual Research Forum 2025',          'date' => 'March 15-16, 2025',  'venue' => 'UAF Auditorium',              'theme' => 'Sustainable Agriculture for Food Security',  'participants' => '500+', 'status' => 'Registration Open'],
-    ['title' => 'International Conference on Biotechnology', 'date' => 'April 20-22, 2025',  'venue' => 'UAF Convention Center',       'theme' => 'Biotech Innovations for Climate Resilience', 'participants' => '300+', 'status' => 'Call for Papers'],
-    ['title' => 'National Conference on Water Resources',    'date' => 'May 10-11, 2025',    'venue' => 'Faculty of Agri. Engineering','theme' => 'Water Security in Pakistan',                 'participants' => '200+', 'status' => 'Coming Soon'],
+    ['title' => 'ORIC Annual Research Forum 2025',          'date' => 'March 15-16, 2025',  'venue' => 'UAF Auditorium',              'theme' => 'Sustainable Agriculture for Food Security',  'participants' => '500+', 'status' => 'Registration Open', 'image' => '../assets/images/events/conference-1.jpg'],
+    ['title' => 'International Conference on Biotechnology', 'date' => 'April 20-22, 2025',  'venue' => 'UAF Convention Center',       'theme' => 'Biotech Innovations for Climate Resilience', 'participants' => '300+', 'status' => 'Call for Papers',   'image' => '../assets/images/events/conference-2.jpg'],
+    ['title' => 'National Conference on Water Resources',    'date' => 'May 10-11, 2025',    'venue' => 'Faculty of Agri. Engineering','theme' => 'Water Security in Pakistan',                 'participants' => '200+', 'status' => 'Coming Soon',       'image' => '../assets/images/events/conference-3.jpg'],
 ];
 $statusMap = ['upcoming' => 'Coming Soon', 'ongoing' => 'Registration Open', 'completed' => 'Completed', 'cancelled' => 'Cancelled'];
 $conferences = array_map(function (array $r) use ($statusMap): array {
@@ -17,6 +17,7 @@ $conferences = array_map(function (array $r) use ($statusMap): array {
         'theme'        => $r['description'] ? substr($r['description'], 0, 80) : '',
         'participants' => $r['seats'] > 0 ? $r['seats'] . '+' : 'TBD',
         'status'       => $statusMap[strtolower($r['status'])] ?? ucfirst($r['status']),
+        'image'        => $r['image'] ?? '',
     ];
 }, getEventsByType('conference') ?: $fallback);
 ?>
@@ -44,18 +45,18 @@ $conferences = array_map(function (array $r) use ($statusMap): array {
     <!-- Conferences List -->
     <section class="content-section bg-gray-50" aria-label="Conferences">
         <div class="container mx-auto px-4">
+            <?php
+            $confImgPool = [
+                '../assets/images/events/conference-1.jpg',
+                '../assets/images/events/conference-2.jpg',
+                '../assets/images/events/conference-3.jpg',
+                '../assets/images/events/seminar-1.jpg',
+            ];
+            ?>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <?php foreach ($conferences as $index => $conference): ?>
                 <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="<?php echo ($index + 1) * 100; ?>">
                     <?php
-                    $headerColors = [
-                        'Registration Open' => 'from-green-600 to-green-500',
-                        'Call for Papers'   => 'from-blue-600 to-blue-500',
-                        'Coming Soon'       => 'from-amber-500 to-amber-400',
-                        'Completed'         => 'from-gray-500 to-gray-400',
-                        'Cancelled'         => 'from-red-600 to-red-500',
-                    ];
-                    $headerGrad = $headerColors[$conference['status']] ?? 'from-gray-500 to-gray-400';
                     $statusClass = [
                         'Registration Open' => 'bg-green-100 text-green-800',
                         'Call for Papers'   => 'bg-blue-100 text-blue-800',
@@ -63,10 +64,16 @@ $conferences = array_map(function (array $r) use ($statusMap): array {
                         'Completed'         => 'bg-gray-100 text-gray-700',
                         'Cancelled'         => 'bg-red-100 text-red-800',
                     ][$conference['status']] ?? 'bg-gray-100 text-gray-800';
+                    $confImg = !empty($conference['image'])
+                        ? (strpos($conference['image'], 'http') === 0 || strpos($conference['image'], '../') === 0 ? $conference['image'] : '../storage/' . $conference['image'])
+                        : $confImgPool[$index % count($confImgPool)];
                     ?>
-                    <div class="h-36 bg-gradient-to-r <?php echo $headerGrad; ?> flex flex-col items-center justify-center px-6 text-center">
-                        <i class="fas fa-users text-white/70 text-4xl mb-2"></i>
-                        <p class="text-white/90 text-xs font-semibold tracking-wide uppercase"><?php echo htmlspecialchars($conference['participants']); ?> Expected Attendees</p>
+                    <div class="h-40 overflow-hidden relative">
+                        <img src="<?php echo htmlspecialchars($confImg); ?>" alt="<?php echo htmlspecialchars($conference['title']); ?>"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <div class="absolute bottom-0 left-0 right-0 px-4 py-2 bg-gradient-to-t from-black/60 to-transparent">
+                            <p class="text-white text-xs font-semibold"><i class="fas fa-users mr-1"></i><?php echo htmlspecialchars($conference['participants']); ?> Expected Attendees</p>
+                        </div>
                     </div>
                     <div class="p-6">
                         <div class="flex items-start justify-between gap-2 mb-3">

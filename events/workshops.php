@@ -4,10 +4,10 @@ include '../includes/header.php';
 include '../includes/navbar.php';
 
 $fallback = [
-    ['title' => 'Grant Writing Masterclass',    'date' => '2025-02-28', 'time' => '10:00 AM - 2:00 PM', 'venue' => 'ORIC Seminar Hall',   'instructor' => 'Dr. Sarah Ahmad',   'seats' => 50, 'registered' => 35, 'status' => 'Open'],
-    ['title' => 'Research Ethics Training',     'date' => '2025-03-10', 'time' => '9:00 AM - 12:00 PM', 'venue' => 'Conference Room A',   'instructor' => 'Dr. Kamran Hussain', 'seats' => 30, 'registered' => 28, 'status' => 'Almost Full'],
-    ['title' => 'Patent Filing Workshop',       'date' => '2025-03-20', 'time' => '2:00 PM - 5:00 PM',  'venue' => 'ORIC Meeting Room',   'instructor' => 'Mr. Usman Farooq',  'seats' => 25, 'registered' => 10, 'status' => 'Open'],
-    ['title' => 'Statistical Analysis with R',  'date' => '2025-04-05', 'time' => '10:00 AM - 4:00 PM', 'venue' => 'Computer Lab 2',      'instructor' => 'Dr. Imran Qureshi', 'seats' => 40, 'registered' => 0,  'status' => 'Upcoming'],
+    ['title' => 'Grant Writing Masterclass',    'date' => '2025-02-28', 'time' => '10:00 AM - 2:00 PM', 'venue' => 'ORIC Seminar Hall',   'instructor' => 'Dr. Sarah Ahmad',   'seats' => 50, 'registered' => 35, 'status' => 'Open',        'image' => '../assets/images/events/workshop-1.jpg'],
+    ['title' => 'Research Ethics Training',     'date' => '2025-03-10', 'time' => '9:00 AM - 12:00 PM', 'venue' => 'Conference Room A',   'instructor' => 'Dr. Kamran Hussain', 'seats' => 30, 'registered' => 28, 'status' => 'Almost Full', 'image' => '../assets/images/events/workshop-2.jpg'],
+    ['title' => 'Patent Filing Workshop',       'date' => '2025-03-20', 'time' => '2:00 PM - 5:00 PM',  'venue' => 'ORIC Meeting Room',   'instructor' => 'Mr. Usman Farooq',  'seats' => 25, 'registered' => 10, 'status' => 'Open',        'image' => '../assets/images/events/workshop-3.jpg'],
+    ['title' => 'Statistical Analysis with R',  'date' => '2025-04-05', 'time' => '10:00 AM - 4:00 PM', 'venue' => 'Computer Lab 2',      'instructor' => 'Dr. Imran Qureshi', 'seats' => 40, 'registered' => 0,  'status' => 'Upcoming',   'image' => '../assets/images/events/workshop-4.jpg'],
 ];
 $workshops = getEventsByType('workshop') ?: $fallback;
 ?>
@@ -35,20 +35,28 @@ $workshops = getEventsByType('workshop') ?: $fallback;
     <!-- Workshops List -->
     <section class="content-section bg-gray-50" aria-label="Workshops">
         <div class="container mx-auto px-4">
+            <?php
+            $wsImgPool = [
+                '../assets/images/events/workshop-1.jpg',
+                '../assets/images/events/workshop-2.jpg',
+                '../assets/images/events/workshop-3.jpg',
+                '../assets/images/events/workshop-4.jpg',
+            ];
+            ?>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <?php foreach ($workshops as $index => $workshop): ?>
                 <?php
-                $wsGradient = [
-                    'Open'        => 'from-green-600 to-green-500',
-                    'Almost Full' => 'from-amber-500 to-amber-400',
-                    'Upcoming'    => 'from-blue-600 to-blue-500',
-                    'Closed'      => 'from-gray-500 to-gray-400',
-                ][$workshop['status']] ?? 'from-gray-500 to-gray-400';
+                $wsImg = !empty($workshop['image'])
+                    ? (strpos($workshop['image'], 'http') === 0 || strpos($workshop['image'], '../') === 0 ? $workshop['image'] : '../storage/' . $workshop['image'])
+                    : $wsImgPool[$index % count($wsImgPool)];
                 ?>
                 <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="<?php echo ($index + 1) * 100; ?>">
-                    <div class="h-32 bg-gradient-to-r <?php echo $wsGradient; ?> flex flex-col items-center justify-center">
-                        <i class="fas fa-chalkboard-teacher text-white/70 text-4xl mb-2"></i>
-                        <p class="text-white/90 text-xs font-semibold tracking-wide uppercase"><?php echo htmlspecialchars($workshop['venue']); ?></p>
+                    <div class="h-40 overflow-hidden relative">
+                        <img src="<?php echo htmlspecialchars($wsImg); ?>" alt="<?php echo htmlspecialchars($workshop['title']); ?>"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <div class="absolute bottom-0 left-0 right-0 px-4 py-2 bg-gradient-to-t from-black/60 to-transparent">
+                            <p class="text-white text-xs font-semibold truncate"><i class="fas fa-map-marker-alt mr-1"></i><?php echo htmlspecialchars($workshop['venue']); ?></p>
+                        </div>
                     </div>
                     <div class="p-6">
                         <div class="flex items-center justify-between mb-4">

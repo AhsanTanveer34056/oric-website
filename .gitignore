@@ -41,3 +41,13 @@ assets/uploads/
 
 # ── PHP error logs ────────────────────────────────────────────────────────────
 *.log
+
+# ── Screenshots & screenshot scripts (FYP documentation only) ────────────────
+screenshots/
+screenshots-hq/
+take-screenshots.js
+take-screenshots-hq.js
+take-admin-screenshots.js
+fix-screenshots.js
+fix-newsletter-hq.js
+check-login.js

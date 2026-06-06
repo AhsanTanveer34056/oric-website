@@ -4,9 +4,9 @@ include '../includes/header.php';
 include '../includes/navbar.php';
 
 $fallback = [
-    ['title' => 'Climate Change and Agriculture: Challenges and Opportunities', 'speaker' => 'Dr. John Smith, Cornell University', 'date' => '2025-03-05', 'time' => '11:00 AM - 12:30 PM', 'venue' => 'UAF Auditorium',    'type' => 'International'],
-    ['title' => 'Advances in Plant Biotechnology',                              'speaker' => 'Dr. Ayesha Khan, NIBGE',            'date' => '2025-03-12', 'time' => '2:00 PM - 3:30 PM',   'venue' => 'ORIC Seminar Hall', 'type' => 'National'],
-    ['title' => 'Research Funding Opportunities in 2025',                       'speaker' => 'Dr. Muhammad Ali, HEC',             'date' => '2025-03-18', 'time' => '10:00 AM - 11:30 AM', 'venue' => 'Conference Room B', 'type' => 'National'],
+    ['title' => 'Climate Change and Agriculture: Challenges and Opportunities', 'speaker' => 'Dr. John Smith, Cornell University', 'date' => '2025-03-05', 'time' => '11:00 AM - 12:30 PM', 'venue' => 'UAF Auditorium',    'type' => 'International', 'image' => '../assets/images/events/seminar-1.jpg'],
+    ['title' => 'Advances in Plant Biotechnology',                              'speaker' => 'Dr. Ayesha Khan, NIBGE',            'date' => '2025-03-12', 'time' => '2:00 PM - 3:30 PM',   'venue' => 'ORIC Seminar Hall', 'type' => 'National',       'image' => '../assets/images/events/seminar-2.jpg'],
+    ['title' => 'Research Funding Opportunities in 2025',                       'speaker' => 'Dr. Muhammad Ali, HEC',             'date' => '2025-03-18', 'time' => '10:00 AM - 11:30 AM', 'venue' => 'Conference Room B', 'type' => 'National',       'image' => '../assets/images/events/seminar-3.jpg'],
 ];
 $seminars = getEventsByType('seminar') ?: $fallback;
 ?>
@@ -34,19 +34,29 @@ $seminars = getEventsByType('seminar') ?: $fallback;
     <!-- Seminars List -->
     <section class="content-section bg-gray-50" aria-label="Seminars">
         <div class="container mx-auto px-4">
+            <?php
+            $semImgPool = [
+                '../assets/images/events/seminar-1.jpg',
+                '../assets/images/events/seminar-2.jpg',
+                '../assets/images/events/seminar-3.jpg',
+                '../assets/images/events/conference-1.jpg',
+            ];
+            ?>
             <div class="space-y-6 max-w-4xl mx-auto">
                 <?php foreach ($seminars as $index => $seminar):
-                $typeGradient = [
-                    'International' => 'from-purple-600 to-purple-500',
-                    'National'      => 'from-green-600 to-green-500',
-                ][$seminar['type']] ?? 'from-blue-600 to-blue-500';
                 $typeClass = [
                     'International' => 'bg-purple-100 text-purple-800',
                     'National'      => 'bg-green-100 text-green-800',
                 ][$seminar['type']] ?? 'bg-blue-100 text-blue-800';
+                $semImg = !empty($seminar['image'])
+                    ? (strpos($seminar['image'], 'http') === 0 || strpos($seminar['image'], '../') === 0 ? $seminar['image'] : '../storage/' . $seminar['image'])
+                    : $semImgPool[$index % count($semImgPool)];
                 ?>
                 <div class="bg-white rounded-xl shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="<?php echo ($index + 1) * 100; ?>">
-                    <div class="h-1 bg-gradient-to-r <?php echo $typeGradient; ?>"></div>
+                    <div class="h-40 overflow-hidden">
+                        <img src="<?php echo htmlspecialchars($semImg); ?>" alt="<?php echo htmlspecialchars($seminar['title']); ?>"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
                     <div class="p-6">
                         <div class="flex flex-wrap items-start justify-between gap-4">
                             <div class="flex-1">

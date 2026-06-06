@@ -16,10 +16,12 @@ $recent_news = getRecentNews(3);
                 <div data-aos="fade-up" data-aos-delay="100">
                     <!-- Footer Logo -->
                     <div class="mb-5">
-                        <a href="<?php echo getBaseUrl(); ?>index.php" aria-label="UAF ORIC Home">
-                            <img src="<?php echo getBaseUrl(); ?>assets/images/LOGOS/logo-footer.svg"
+                        <a href="<?php echo getBaseUrl(); ?>index.php" aria-label="UAF ORIC Home"
+                           class="inline-block bg-white rounded-xl p-2">
+                            <img src="<?php echo getBaseUrl(); ?>assets/images/LOGOS/footer-logo.png"
                                  alt="UAF ORIC – Office of Research, Innovation & Commercialization"
-                                 class="h-16 w-auto"
+                                 class="h-14 w-auto"
+                                 style="filter: brightness(1.07);"
                                  loading="lazy">
                         </a>
                     </div>

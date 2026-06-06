@@ -279,12 +279,25 @@ $contactPhone   = getSetting('contact_phone', '+92-41-9200161');
                 'conference'   => ['badge' => 'bg-indigo-600', 'text' => 'text-indigo-600', 'btn' => 'bg-indigo-600 hover:bg-indigo-700'],
                 'announcement' => ['badge' => 'bg-amber-600',  'text' => 'text-amber-600',  'btn' => 'bg-amber-600 hover:bg-amber-700'],
             ];
-            $placeholderImg = 'assets/images/event-placeholder.jpg';
+            $eventImgPool = [
+                'assets/images/events/workshop-1.jpg',
+                'assets/images/events/seminar-1.jpg',
+                'assets/images/events/conference-1.jpg',
+                'assets/images/events/workshop-2.jpg',
+                'assets/images/events/seminar-2.jpg',
+                'assets/images/events/conference-2.jpg',
+                'assets/images/events/workshop-3.jpg',
+                'assets/images/events/seminar-3.jpg',
+                'assets/images/events/conference-3.jpg',
+                'assets/images/events/workshop-4.jpg',
+            ];
             ?>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <?php foreach (array_slice($events, 0, 3) as $i => $event):
                     $tc = $typeColors[$event['type']] ?? ['badge' => 'bg-green-600', 'text' => 'text-green-600', 'btn' => 'bg-green-600 hover:bg-green-700'];
-                    $imgSrc = !empty($event['image']) ? getBaseUrl() . 'storage/' . $event['image'] : $placeholderImg;
+                    $imgSrc = !empty($event['image'])
+                        ? (strpos($event['image'], 'http') === 0 ? $event['image'] : (strpos($event['image'], 'assets/') === 0 ? getBaseUrl() . $event['image'] : getBaseUrl() . 'storage/' . $event['image']))
+                        : getBaseUrl() . $eventImgPool[$i % count($eventImgPool)];
                     $typeLink = ['workshop' => 'events/workshops.php', 'seminar' => 'events/seminars.php', 'conference' => 'events/conferences.php', 'announcement' => 'events/announcements.php'][$event['type']] ?? 'events/announcements.php';
                 ?>
                 <div class="event-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300"
@@ -327,10 +340,16 @@ $contactPhone   = getSetting('contact_phone', '+92-41-9200161');
                 <?php foreach (array_slice($events, 3, 3) as $i => $event):
                     $tc = $typeColors[$event['type']] ?? ['badge' => 'bg-green-600', 'text' => 'text-green-600', 'btn' => 'bg-green-600 hover:bg-green-700'];
                     $typeLink = ['workshop' => 'events/workshops.php', 'seminar' => 'events/seminars.php', 'conference' => 'events/conferences.php', 'announcement' => 'events/announcements.php'][$event['type']] ?? 'events/announcements.php';
+                    $imgSrc2 = !empty($event['image'])
+                        ? (strpos($event['image'], 'http') === 0 ? $event['image'] : (strpos($event['image'], 'assets/') === 0 ? getBaseUrl() . $event['image'] : getBaseUrl() . 'storage/' . $event['image']))
+                        : getBaseUrl() . $eventImgPool[($i + 3) % count($eventImgPool)];
                 ?>
                 <div class="event-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow"
                     data-aos="fade-up" data-aos-delay="<?php echo ($i + 4) * 100; ?>">
-                    <div class="h-1 <?php echo $tc['badge']; ?>"></div>
+                    <div class="h-36 overflow-hidden">
+                        <img src="<?php echo htmlspecialchars($imgSrc2); ?>" alt="<?php echo htmlspecialchars($event['title']); ?>"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
                     <div class="p-5">
                         <div class="flex items-center justify-between mb-3">
                             <span class="<?php echo $tc['badge']; ?> text-white px-2.5 py-1 rounded-full text-xs font-semibold">
@@ -383,20 +402,25 @@ $contactPhone   = getSetting('contact_phone', '+92-41-9200161');
                 'Published'      => 'bg-purple-100 text-purple-800',
             ];
             $storyAos = ['fade-right', 'fade-left'];
-            $storyPlaceholder = 'assets/images/success-placeholder.jpg';
+            $storyImgPool = [
+                'assets/images/stories/story-irrigation.jpg',
+                'assets/images/stories/story-biopesticide.jpg',
+                'assets/images/stories/story-wheat.jpg',
+                'assets/images/stories/story-ai-app.jpg',
+            ];
             ?>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <?php foreach (array_slice($stories, 0, 4) as $i => $story):
                     $sBadge = $storyBadgeColors[$story['patent_status'] ?? ''] ?? 'bg-gray-100 text-gray-800';
                     $sImg   = !empty($story['image'])
-                        ? (strpos($story['image'], 'http') === 0 ? $story['image'] : getBaseUrl() . 'storage/' . $story['image'])
-                        : $storyPlaceholder;
+                        ? (strpos($story['image'], 'http') === 0 ? $story['image'] : (strpos($story['image'], 'assets/') === 0 ? getBaseUrl() . $story['image'] : getBaseUrl() . 'storage/' . $story['image']))
+                        : getBaseUrl() . $storyImgPool[$i % count($storyImgPool)];
                 ?>
                 <div class="success-card bg-white rounded-xl overflow-hidden shadow-lg" data-aos="<?php echo $storyAos[$i % 2]; ?>">
                     <div class="md:flex">
-                        <div class="md:w-2/5">
-                            <div class="success-image" style="background-image: url('<?php echo htmlspecialchars($sImg); ?>')">
-                            </div>
+                        <div class="md:w-2/5 h-48 md:h-auto overflow-hidden flex-shrink-0">
+                            <img src="<?php echo htmlspecialchars($sImg); ?>" alt="<?php echo htmlspecialchars($story['title']); ?>"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
                         </div>
                         <div class="md:w-3/5 p-6">
                             <h3 class="text-xl font-bold text-gray-800 mb-2 font-poppins"><?php echo htmlspecialchars($story['title']); ?></h3>
@@ -407,7 +431,7 @@ $contactPhone   = getSetting('contact_phone', '+92-41-9200161');
                                 <?php endif; ?>
                                 <span class="truncate"><?php echo htmlspecialchars($story['researcher_name'] ?? ''); ?><?php if (!empty($story['faculty'])): ?><span class="text-gray-300 mx-1">|</span><?php echo htmlspecialchars($story['faculty']); ?><?php endif; ?></span>
                             </div>
-                            <a href="innovation/commercialization.php"
+                            <a href="research/success-stories.php"
                                class="inline-flex items-center bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-600 transition btn-hover">
                                 View Story <i class="fas fa-arrow-right ml-2"></i>
                             </a>
@@ -418,116 +442,13 @@ $contactPhone   = getSetting('contact_phone', '+92-41-9200161');
             </div>
 
             <div class="text-center mt-10">
-                <a href="innovation/commercialization.php" class="inline-block bg-green-700 text-white font-bold px-6 py-3 rounded-lg hover:bg-green-600 transition focus-visible btn-hover">
+                <a href="research/success-stories.php" class="inline-block bg-green-700 text-white font-bold px-6 py-3 rounded-lg hover:bg-green-600 transition focus-visible btn-hover">
                     <i class="fas fa-star mr-2"></i>View All Success Stories
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 bg-white" aria-label="Contact Information">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-12" data-aos="fade-up">
-                <h2 class="text-3xl font-bold text-gray-800 mb-4 font-poppins">Get In Touch</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto">We're here to support your research and innovation journey
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <!-- Contact Info -->
-                <div data-aos="fade-right">
-                    <div class="flex items-start mb-8">
-                        <div class="bg-green-100 p-3 rounded-lg mr-4">
-                            <i class="fas fa-user-tie text-green-700 text-xl" aria-hidden="true"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold text-gray-800 mb-2 font-poppins">Director ORIC</h3>
-                            <?php if ($directorName): ?><p class="text-gray-600"><?php echo htmlspecialchars($directorName); ?></p><?php endif; ?>
-                            <p class="text-gray-600 mt-2 text-sm">Leading research management and innovation commercialization at UAF.</p>
-                        </div>
-                    </div>
-
-                    <div class="space-y-6">
-                        <div class="flex items-center">
-                            <div class="bg-green-100 p-3 rounded-lg mr-4">
-                                <i class="fas fa-envelope text-green-700" aria-hidden="true"></i>
-                            </div>
-                            <div>
-                                <p class="text-gray-600 text-sm">Email</p>
-                                <p class="text-gray-800 font-medium">oric@uaf.edu.pk</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center">
-                            <div class="bg-green-100 p-3 rounded-lg mr-4">
-                                <i class="fas fa-phone text-green-700" aria-hidden="true"></i>
-                            </div>
-                            <div>
-                                <p class="text-gray-600 text-sm">Phone</p>
-                                <p class="text-gray-800 font-medium">+92 41 920 0161</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center">
-                            <div class="bg-green-100 p-3 rounded-lg mr-4">
-                                <i class="fas fa-map-marker-alt text-green-700" aria-hidden="true"></i>
-                            </div>
-                            <div>
-                                <p class="text-gray-600 text-sm">Address</p>
-                                <p class="text-gray-800 font-medium">ORIC Office, Admin Block, University of
-                                    Agriculture, Faisalabad</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contact Form -->
-                <div data-aos="fade-left">
-                    <form id="home-contact-form" class="bg-gray-50 p-6 rounded-xl shadow-md" action="contact-submit.php" method="POST" data-validate>
-                        <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
-                        <div style="display:none !important; position:absolute; left:-9999px;" aria-hidden="true">
-                            <input type="text" name="website" value="" tabindex="-1" autocomplete="off">
-                        </div>
-                        <div class="mb-4">
-                            <label class="block text-gray-700 mb-2 font-medium" for="home-name">Full Name</label>
-                            <input type="text" id="home-name" name="name" required
-                                class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
-                        </div>
-
-                        <div class="mb-4">
-                            <label class="block text-gray-700 mb-2 font-medium" for="home-email">Email Address</label>
-                            <input type="email" id="home-email" name="email" required
-                                class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
-                        </div>
-
-                        <div class="mb-4">
-                            <label class="block text-gray-700 mb-2 font-medium" for="home-subject">Subject</label>
-                            <select id="home-subject" name="subject"
-                                class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
-                                <option value="General Inquiry">General Inquiry</option>
-                                <option value="Research Collaboration">Research Collaboration</option>
-                                <option value="Funding Opportunity">Funding Opportunity</option>
-                                <option value="Event Registration">Event Registration</option>
-                                <option value="Technical Support">Technical Support</option>
-                            </select>
-                        </div>
-
-                        <div class="mb-4">
-                            <label class="block text-gray-700 mb-2 font-medium" for="home-message">Message</label>
-                            <textarea id="home-message" name="message" rows="4" required
-                                class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"></textarea>
-                        </div>
-
-                        <button type="submit"
-                            class="w-full bg-green-700 text-white font-bold py-3 rounded-lg hover:bg-green-600 transition focus-visible btn-hover">
-                            <i class="fas fa-paper-plane mr-2"></i>Send Message
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
 </main>
 
 <?php include 'includes/footer.php'; ?>

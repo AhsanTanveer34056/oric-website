@@ -50,8 +50,10 @@ $current_dir = basename(dirname($_SERVER['PHP_SELF']));
     <title><?php echo isset($page_title) ? $page_title . ' - ' : ''; ?>UAF ORIC - University of Agriculture, Faisalabad</title>
     
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="<?php echo getBaseUrl(); ?>assets/images/LOGOS/favicon.svg">
-    <link rel="alternate icon" type="image/png" href="<?php echo getBaseUrl(); ?>assets/images/LOGOS/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?php echo getBaseUrl(); ?>assets/images/LOGOS/favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32"   href="<?php echo getBaseUrl(); ?>assets/images/LOGOS/favicon.png">
+    <link rel="shortcut icon"          type="image/png" href="<?php echo getBaseUrl(); ?>assets/images/LOGOS/favicon.png">
+    <link rel="apple-touch-icon"       type="image/png" href="<?php echo getBaseUrl(); ?>assets/images/LOGOS/favicon.png">
     
     <!-- Tailwind CSS (local build) -->
     <link rel="stylesheet" href="<?php echo getBaseUrl(); ?>assets/css/tailwind.min.css?v=1">

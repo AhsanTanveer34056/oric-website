@@ -282,14 +282,14 @@ function getUpcomingEvents($limit = 6) {
     return [
         [
             'title' => 'ORIC Annual Research Forum 2025', 'date' => '2025-03-15', 'time' => '9:00 AM - 5:00 PM',
-            'venue' => 'UAF Auditorium', 'type' => 'upcoming',
-            'image' => 'assets/images/event-placeholder.svg',
+            'venue' => 'UAF Auditorium', 'type' => 'conference',
+            'image' => 'assets/images/events/conference-1.jpg',
             'description' => 'Showcasing innovative projects from all faculties with industry networking opportunities.',
         ],
         [
             'title' => 'Grant Writing Masterclass', 'date' => '2025-02-28', 'time' => '10:00 AM - 2:00 PM',
             'venue' => 'ORIC Seminar Hall', 'type' => 'workshop',
-            'image' => 'assets/images/event-placeholder.svg',
+            'image' => 'assets/images/events/workshop-1.jpg',
             'description' => 'Learn effective strategies for writing successful research grant proposals.',
         ],
     ];
@@ -323,13 +323,13 @@ function getSuccessStories($limit = 4) {
             'title' => 'Sustainable Agriculture Solution',
             'description' => 'Dr. Ahmed\'s team developed a water-efficient irrigation system that reduces water usage by 40% while maintaining crop yield.',
             'researcher_name' => 'Dr. Ahmed Raza', 'faculty' => 'Faculty of Agriculture', 'patent_status' => 'Patent Filed',
-            'image' => 'assets/images/event-placeholder.svg',
+            'image' => 'assets/images/stories/story-irrigation.jpg',
         ],
         [
             'title' => 'Medical Diagnostic App',
             'description' => 'A team of CS students created an AI-powered app that helps diagnose common diseases with 92% accuracy using symptom analysis.',
             'researcher_name' => 'Team Innovators', 'faculty' => 'Faculty of Computer Science', 'patent_status' => 'Commercialized',
-            'image' => 'assets/images/event-placeholder.svg',
+            'image' => 'assets/images/stories/story-ai-app.jpg',
         ],
     ];
 }
@@ -347,7 +347,7 @@ function getEventsByType(string $type, int $limit = 20): array
     try {
         $rows = fetchAll(
             "SELECT title, event_date AS date, start_time AS time, venue,
-                    seats, registered, status, description
+                    seats, registered, status, description, image
              FROM events
              WHERE type = :type
              ORDER BY event_date DESC
@@ -386,6 +386,7 @@ function normalizeEventRow(array $r): array
         'registered'  => $reg,
         'status'      => $label,
         'description' => $r['description'] ?? '',
+        'image'       => $r['image'] ?? '',
         'speaker'     => '',
         'instructor'  => '',
         'type'        => 'General',

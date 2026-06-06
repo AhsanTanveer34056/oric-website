@@ -10,7 +10,7 @@ $stories = [
         'researcher_name' => 'Dr. Tariq Mehmood',
         'faculty' => 'Faculty of Agri. Engineering',
         'patent_status' => 'Commercialized',
-        'image' => null,
+        'image' => '../assets/images/stories/story-irrigation.jpg',
     ],
     [
         'title' => 'BioPesticide Formula BPF-7',
@@ -18,7 +18,7 @@ $stories = [
         'researcher_name' => 'Dr. Imran Qureshi',
         'faculty' => 'Faculty of Sciences',
         'patent_status' => 'Patent Filed',
-        'image' => null,
+        'image' => '../assets/images/stories/story-biopesticide.jpg',
     ],
     [
         'title' => 'Climate-Resilient Wheat W-2024',
@@ -26,7 +26,7 @@ $stories = [
         'researcher_name' => 'Dr. Aslam Khan',
         'faculty' => 'Faculty of Agriculture',
         'patent_status' => 'Published',
-        'image' => null,
+        'image' => '../assets/images/stories/story-wheat.jpg',
     ],
     [
         'title' => 'AI Crop Disease Detector App',
@@ -34,7 +34,7 @@ $stories = [
         'researcher_name' => 'Dr. Nadia Hassan',
         'faculty' => 'Faculty of CS & IT',
         'patent_status' => 'Commercialized',
-        'image' => null,
+        'image' => '../assets/images/stories/story-ai-app.jpg',
     ],
 ];
 
@@ -74,7 +74,7 @@ $badgeClasses = [
     'Granted'        => 'bg-teal-100 text-teal-800',
     'Filed'          => 'bg-yellow-100 text-yellow-800',
 ];
-$placeholder = '../assets/images/event-placeholder.svg';
+$placeholder = '../assets/images/success-placeholder.jpg';
 ?>
 
 <main id="main-content">
@@ -136,12 +136,20 @@ $placeholder = '../assets/images/event-placeholder.svg';
     <!-- Stories Grid -->
     <section class="content-section bg-gray-50" aria-label="Success Stories">
         <div class="container mx-auto px-4">
+            <?php
+            $storyImgPool = [
+                '../assets/images/stories/story-irrigation.jpg',
+                '../assets/images/stories/story-biopesticide.jpg',
+                '../assets/images/stories/story-wheat.jpg',
+                '../assets/images/stories/story-ai-app.jpg',
+            ];
+            ?>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="stories-grid">
                 <?php foreach ($stories as $i => $story):
                     $badge = $badgeClasses[$story['patent_status'] ?? ''] ?? 'bg-gray-100 text-gray-700';
                     $img   = !empty($story['image'])
-                        ? (strpos($story['image'], 'http') === 0 ? $story['image'] : '../storage/' . $story['image'])
-                        : $placeholder;
+                        ? (strpos($story['image'], 'http') === 0 || strpos($story['image'], '../') === 0 ? $story['image'] : '../storage/' . $story['image'])
+                        : $storyImgPool[$i % count($storyImgPool)];
                 ?>
                 <div class="story-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300"
                      data-status="<?php echo htmlspecialchars($story['patent_status'] ?? ''); ?>"

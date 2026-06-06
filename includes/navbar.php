@@ -9,9 +9,10 @@ $current_dir = basename(dirname($_SERVER['PHP_SELF']));
         <div class="flex justify-between items-center">
             <!-- Logo Section -->
             <a href="<?php echo getBaseUrl(); ?>index.php" class="flex items-center cursor-pointer focus-visible" aria-label="UAF ORIC Home">
-                <img src="<?php echo getBaseUrl(); ?>assets/images/LOGOS/logo-navbar.svg"
+                <img src="<?php echo getBaseUrl(); ?>assets/images/LOGOS/logo-navbar.png"
                      alt="UAF ORIC – Office of Research, Innovation & Commercialization"
                      class="h-16 w-auto"
+                     style="filter: contrast(1.15) brightness(1.04);"
                      loading="eager">
             </a>
 
@@ -279,9 +280,10 @@ $current_dir = basename(dirname($_SERVER['PHP_SELF']));
     <!-- Drawer Header -->
     <div class="drawer-header">
         <div class="flex items-center">
-            <img src="<?php echo getBaseUrl(); ?>assets/images/LOGOS/logo-navbar.svg"
+            <img src="<?php echo getBaseUrl(); ?>assets/images/LOGOS/logo-navbar.png"
                  alt="UAF ORIC"
-                 class="h-12 w-auto">
+                 class="h-12 w-auto"
+                 style="filter: contrast(1.15) brightness(1.04);">
         </div>
         <button id="drawer-close" class="drawer-close-btn focus-visible" aria-label="Close menu">
             <i class="fas fa-times text-lg" aria-hidden="true"></i>
