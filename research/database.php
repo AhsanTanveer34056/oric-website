@@ -181,7 +181,7 @@ try {
                     <strong><?php echo $total; ?></strong> <?php echo $type !== 'all' ? ucfirst($type) : 'total records'; ?>
                     <?php endif; ?>
                 </p>
-                <span class="text-gray-400 text-xs">Page <?php echo $page; ?> / <?php echo $totalPages; ?></span>
+                <span class="text-gray-500 text-xs">Page <?php echo $page; ?> / <?php echo $totalPages; ?></span>
             </div>
 
             <?php if (!empty($results)): ?>
@@ -198,7 +198,7 @@ try {
                             <div class="flex flex-wrap gap-2 mb-1.5">
                                 <span class="<?php echo $cfg['badge']; ?> px-2 py-0.5 rounded text-xs font-semibold"><?php echo $cfg['label']; ?></span>
                                 <?php if (!empty($r['meta2'])): ?>
-                                <span class="text-gray-400 text-xs"><?php echo htmlspecialchars($r['meta2']); ?></span>
+                                <span class="text-gray-500 text-xs"><?php echo htmlspecialchars($r['meta2']); ?></span>
                                 <?php endif; ?>
                             </div>
                             <h3 class="font-semibold text-gray-800 text-sm mb-1 leading-snug">
@@ -211,7 +211,7 @@ try {
                             <p class="<?php echo $cfg['text']; ?> text-xs font-medium"><?php echo htmlspecialchars($r['meta1']); ?></p>
                             <?php endif; ?>
                             <?php if (!empty($r['citations']) && $r['citations'] > 0): ?>
-                            <p class="text-gray-400 text-xs mt-1"><i class="fas fa-quote-right mr-1"></i><?php echo $r['citations']; ?> citations</p>
+                            <p class="text-gray-500 text-xs mt-1"><i class="fas fa-quote-right mr-1"></i><?php echo $r['citations']; ?> citations</p>
                             <?php endif; ?>
                             <?php if (!empty($r['link_ref'])): ?>
                             <div class="mt-2">
@@ -226,7 +226,7 @@ try {
                                     <i class="fas fa-arrow-right text-xs"></i>Apply Now
                                 </a>
                                 <?php elseif ($r['record_type']==='patent'): ?>
-                                <span class="text-gray-400 text-xs font-mono"><?php echo htmlspecialchars($r['link_ref']); ?></span>
+                                <span class="text-gray-500 text-xs font-mono"><?php echo htmlspecialchars($r['link_ref']); ?></span>
                                 <?php endif; ?>
                             </div>
                             <?php endif; ?>

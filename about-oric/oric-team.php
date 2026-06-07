@@ -36,7 +36,7 @@ try {
 
 function teamPhoto(array $m, string $defaultPhoto): string {
     if (!empty($m['image'])) {
-        return strpos($m['image'], 'http') === 0 ? $m['image'] : '../storage/' . $m['image'];
+        return strpos($m['image'], 'http') === 0 ? $m['image'] : '../admin/public/storage/' . $m['image'];
     }
     return $defaultPhoto . urlencode($m['name']);
 }

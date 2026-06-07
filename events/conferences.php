@@ -65,7 +65,7 @@ $conferences = array_map(function (array $r) use ($statusMap): array {
                         'Cancelled'         => 'bg-red-100 text-red-800',
                     ][$conference['status']] ?? 'bg-gray-100 text-gray-800';
                     $confImg = !empty($conference['image'])
-                        ? (strpos($conference['image'], 'http') === 0 || strpos($conference['image'], '../') === 0 ? $conference['image'] : '../storage/' . $conference['image'])
+                        ? (strpos($conference['image'], 'http') === 0 || strpos($conference['image'], '../') === 0 ? $conference['image'] : '../admin/public/storage/' . $conference['image'])
                         : $confImgPool[$index % count($confImgPool)];
                     ?>
                     <div class="h-40 overflow-hidden relative">

@@ -15,6 +15,7 @@ class Publication extends Model
         'abstract',
         'journal',
         'doi',
+        'external_link',
         'year',
         'category',
         'file_path',

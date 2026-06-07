@@ -22,7 +22,7 @@ try {
         $guidelines = array_map(function ($r) {
             $href = '#';
             if (!empty($r['file_path'])) {
-                $href = '../storage/' . $r['file_path'];
+                $href = '../admin/public/storage/' . $r['file_path'];
             } elseif (!empty($r['external_link'])) {
                 $href = $r['external_link'];
             }

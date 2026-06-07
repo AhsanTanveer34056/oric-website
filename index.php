@@ -20,7 +20,7 @@ $contactPhone   = getSetting('contact_phone', '+92-41-9200161');
 <main id="main-content">
     <!-- Hero Section -->
     <section id="home" class="hero-bg pt-32 pb-20 text-white relative" aria-label="Hero Section"
-             style="background-image: linear-gradient(135deg, rgba(21,128,61,0.92) 0%, rgba(20,83,45,0.95) 100%), url('assets/images/hero-bg.jpg'); background-size: cover; background-position: center;">
+             style="background-image: linear-gradient(135deg, rgba(21,128,61,0.92) 0%, rgba(20,83,45,0.95) 100%), url('assets/images/hero-bg.webp'); background-size: cover; background-position: center;">
         <div class="container mx-auto px-4 relative z-10">
             <div class="flex flex-col md:flex-row items-center">
                 <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
@@ -41,10 +41,10 @@ $contactPhone   = getSetting('contact_phone', '+92-41-9200161');
                 </div>
                 <div class="md:w-1/2" data-aos="fade-left">
                     <div class="bg-white rounded-xl p-6 shadow-2xl text-gray-800">
-                        <h3 class="text-xl font-bold mb-4 text-green-800 flex items-center">
+                        <h2 class="text-xl font-bold mb-4 text-green-800 flex items-center">
                             <i class="fas fa-clock mr-2 text-green-600"></i>
                             Upcoming Deadlines
-                        </h3>
+                        </h2>
                         <div class="deadlines-container">
                             <div class="deadlines-scroll">
                                 <!-- First set of deadlines -->
@@ -378,7 +378,7 @@ $contactPhone   = getSetting('contact_phone', '+92-41-9200161');
 
             <!-- View All Button -->
             <div class="text-center mt-12">
-                <a href="events/announcements.php" class="inline-flex items-center bg-green-600 text-white font-bold px-8 py-3 rounded-lg hover:bg-green-700 transition-all duration-300 focus-visible btn-hover shadow-md hover:shadow-lg">
+                <a href="events/announcements.php" class="inline-flex items-center bg-green-700 text-white font-bold px-8 py-3 rounded-lg hover:bg-green-800 transition-all duration-300 focus-visible btn-hover shadow-md hover:shadow-lg">
                     <i class="fas fa-calendar-alt mr-3"></i>
                     View All Events &amp; Announcements
                     <i class="fas fa-arrow-right ml-3"></i>

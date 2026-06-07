@@ -43,12 +43,15 @@ $hardcodedCategories = [
 ];
 
 $categoryIconMap = [
-    'Forms & Templates' => ['fa-file-alt',        'green'],
-    'Reports'           => ['fa-chart-line',       'blue'],
-    'Brochures'         => ['fa-newspaper',        'purple'],
-    'Guidelines'        => ['fa-book-open',        'amber'],
-    'Presentations'     => ['fa-file-powerpoint',  'rose'],
-    'General'           => ['fa-folder-open',      'teal'],
+    'Forms & Templates'        => ['fa-file-alt',        'green'],
+    'Research Proposal Forms'  => ['fa-file-alt',        'green'],
+    'Financial & Budget Forms' => ['fa-money-bill-wave', 'blue'],
+    'Researcher CV & Team Forms' => ['fa-user-graduate', 'amber'],
+    'Reports'                  => ['fa-chart-line',      'blue'],
+    'Brochures'                => ['fa-newspaper',       'purple'],
+    'Guidelines'               => ['fa-book-open',       'amber'],
+    'Presentations'            => ['fa-file-powerpoint', 'rose'],
+    'General'                  => ['fa-folder-open',     'teal'],
 ];
 
 $categories = $hardcodedCategories;

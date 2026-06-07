@@ -52,7 +52,7 @@ include '../includes/navbar.php';
 
                 <!-- Level 2: Director ORIC -->
                 <div class="flex justify-center mb-8" data-aos="fade-down" data-aos-delay="100">
-                    <div class="bg-green-600 text-white p-6 rounded-xl shadow-lg text-center w-72">
+                    <div class="bg-green-700 text-white p-6 rounded-xl shadow-lg text-center w-72">
                         <i class="fas fa-user-tie text-4xl mb-3"></i>
                         <h3 class="text-lg font-bold font-poppins">Director ORIC</h3>
                         <p class="text-green-200 text-sm">Office of Research, Innovation & Commercialization</p>

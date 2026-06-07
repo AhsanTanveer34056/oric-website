@@ -148,7 +148,7 @@ $placeholder = '../assets/images/success-placeholder.jpg';
                 <?php foreach ($stories as $i => $story):
                     $badge = $badgeClasses[$story['patent_status'] ?? ''] ?? 'bg-gray-100 text-gray-700';
                     $img   = !empty($story['image'])
-                        ? (strpos($story['image'], 'http') === 0 || strpos($story['image'], '../') === 0 ? $story['image'] : '../storage/' . $story['image'])
+                        ? (strpos($story['image'], 'http') === 0 || strpos($story['image'], '../') === 0 ? $story['image'] : '../admin/public/storage/' . $story['image'])
                         : $storyImgPool[$i % count($storyImgPool)];
                 ?>
                 <div class="story-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300"

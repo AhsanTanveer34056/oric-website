@@ -43,11 +43,12 @@ $workshops = getEventsByType('workshop') ?: $fallback;
                 '../assets/images/events/workshop-4.jpg',
             ];
             ?>
+            <h2 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Workshop List</h2>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <?php foreach ($workshops as $index => $workshop): ?>
                 <?php
                 $wsImg = !empty($workshop['image'])
-                    ? (strpos($workshop['image'], 'http') === 0 || strpos($workshop['image'], '../') === 0 ? $workshop['image'] : '../storage/' . $workshop['image'])
+                    ? (strpos($workshop['image'], 'http') === 0 || strpos($workshop['image'], '../') === 0 ? $workshop['image'] : '../admin/public/storage/' . $workshop['image'])
                     : $wsImgPool[$index % count($wsImgPool)];
                 ?>
                 <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="<?php echo ($index + 1) * 100; ?>">
@@ -84,7 +85,7 @@ $workshops = getEventsByType('workshop') ?: $fallback;
                             <div class="capacity-bar">
                                 <div class="capacity-bar-fill <?php echo $barColor; ?>" style="width: <?php echo $pct; ?>%"></div>
                             </div>
-                            <p class="text-xs text-gray-400 mt-1"><?php echo $pct; ?>% capacity filled</p>
+                            <p class="text-xs text-gray-500 mt-1"><?php echo $pct; ?>% capacity filled</p>
                         </div>
                         <?php endif; ?>
 

@@ -10,6 +10,7 @@ $today = date('Y-m-d');
 
 $static = [
     ['loc' => '',                               'priority' => '1.0',  'freq' => 'daily'],
+    ['loc' => 'about-oric/index.php',            'priority' => '0.8',  'freq' => 'monthly'],
     ['loc' => 'about-oric/introduction.php',    'priority' => '0.8',  'freq' => 'monthly'],
     ['loc' => 'about-oric/vision-mission.php',  'priority' => '0.7',  'freq' => 'monthly'],
     ['loc' => 'about-oric/oric-team.php',       'priority' => '0.7',  'freq' => 'monthly'],
@@ -18,6 +19,7 @@ $static = [
     ['loc' => 'research/publications.php',      'priority' => '0.9',  'freq' => 'weekly'],
     ['loc' => 'research/patents.php',           'priority' => '0.8',  'freq' => 'weekly'],
     ['loc' => 'research/centers.php',           'priority' => '0.7',  'freq' => 'monthly'],
+    ['loc' => 'research/success-stories.php',   'priority' => '0.8',  'freq' => 'weekly'],
     ['loc' => 'research/database.php',          'priority' => '0.8',  'freq' => 'weekly'],
     ['loc' => 'funding/hec-grants.php',         'priority' => '0.9',  'freq' => 'weekly'],
     ['loc' => 'funding/psf-grants.php',         'priority' => '0.8',  'freq' => 'weekly'],

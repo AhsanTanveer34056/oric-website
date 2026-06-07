@@ -42,6 +42,14 @@ assets/uploads/
 # ── PHP error logs ────────────────────────────────────────────────────────────
 *.log
 
+# ── Lighthouse audit reports ──────────────────────────────────────────────────
+lighthouse-reports/
+
+# ── Original backups from image compression ───────────────────────────────────
+*.orig
+*.orig.png
+*.orig.jpg
+
 # ── Screenshots & screenshot scripts (FYP documentation only) ────────────────
 screenshots/
 screenshots-hq/

@@ -209,7 +209,7 @@ function getStatistics() {
         $row = fetchOne("SELECT
             (SELECT COUNT(*) FROM research_projects WHERE status = 'active') AS active_projects,
             (SELECT COUNT(*) FROM research_projects WHERE LOWER(funding_source) LIKE '%industry%') AS industry_partners,
-            (SELECT COUNT(*) FROM success_stories WHERE patent_status IS NOT NULL AND patent_status != '') AS patents_filed,
+            (SELECT COUNT(*) FROM patents) AS patents_filed,
             (SELECT COUNT(*) FROM events WHERE type = 'workshop') AS workshops_conducted");
         if ($row && array_sum($row) > 0) {
             return $row;

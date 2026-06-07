@@ -43,7 +43,7 @@ try {
                 $docDate    = $policyDoc ? ($policyDoc['effective_date'] ? date('F j, Y', strtotime($policyDoc['effective_date'])) : '') : 'January 1, 2025';
                 $docHref    = '#';
                 if ($policyDoc) {
-                    if (!empty($policyDoc['file_path']))    $docHref = '../storage/' . $policyDoc['file_path'];
+                    if (!empty($policyDoc['file_path']))    $docHref = '../admin/public/storage/' . $policyDoc['file_path'];
                     elseif (!empty($policyDoc['external_link'])) $docHref = $policyDoc['external_link'];
                 }
                 ?>

@@ -12,7 +12,8 @@
 </div>
 
 <div class="bg-white rounded-xl shadow-md overflow-hidden">
-    <table class="w-full text-sm">
+    <div class="overflow-x-auto">
+    <table class="w-full min-w-max text-sm">
         <thead class="bg-gray-50 border-b">
             <tr>
                 <th class="px-6 py-3 text-left font-semibold text-gray-600">Email</th>
@@ -41,9 +42,13 @@
                                 {{ $sub->status === 'active' ? 'Unsub' : 'Resub' }}
                             </button>
                         </form>
-                        <form method="POST" action="{{ route('admin.newsletter.destroy', $sub) }}" onsubmit="return confirm('Remove this subscriber?')">
+                        <form method="POST" action="{{ route('admin.newsletter.destroy', $sub) }}"
+                              onsubmit="return confirm('Remove this subscriber? This cannot be undone.')">
                             @csrf @method('DELETE')
-                            <button type="submit" class="text-red-500 hover:text-red-700"><i class="fas fa-trash text-xs"></i></button>
+                            <button type="submit"
+                                    class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-red-50 text-red-700 hover:bg-red-100 transition">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
                         </form>
                     </div>
                 </td>
@@ -55,6 +60,7 @@
             @endforelse
         </tbody>
     </table>
+    </div>
     <div class="px-6 py-4 border-t">{{ $subscribers->links() }}</div>
 </div>
 @endsection

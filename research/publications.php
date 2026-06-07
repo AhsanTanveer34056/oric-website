@@ -4,29 +4,31 @@ include '../includes/header.php';
 include '../includes/navbar.php';
 
 $publications = [
-    ['title' => 'Climate-resilient wheat varieties for South Asia: A comprehensive review', 'authors' => 'Khan, A., Ahmad, S., & Hassan, N.', 'journal' => 'Field Crops Research', 'year' => 2024, 'doi' => '10.1016/j.fcr.2024.108923', 'type' => 'Journal Article', 'citations' => 15],
-    ['title' => 'Machine learning approaches for early detection of cotton leaf curl disease', 'authors' => 'Hassan, N., Ali, M., & Qureshi, I.', 'journal' => 'Computers and Electronics in Agriculture', 'year' => 2024, 'doi' => '10.1016/j.compag.2024.107845', 'type' => 'Journal Article', 'citations' => 23],
-    ['title' => 'Water use efficiency in drip irrigation systems for vegetable crops', 'authors' => 'Mehmood, T., Khan, R., & Akram, S.', 'journal' => 'Agricultural Water Management', 'year' => 2023, 'doi' => '10.1016/j.agwat.2023.108234', 'type' => 'Journal Article', 'citations' => 31],
-    ['title' => 'Sustainable pest management practices in organic farming systems', 'authors' => 'Qureshi, I., Aslam, R., & Zahra, F.', 'journal' => 'Journal of Integrated Pest Management', 'year' => 2023, 'doi' => '10.1093/jipm/pmad015', 'type' => 'Journal Article', 'citations' => 18],
-    ['title' => 'Impact of climate change on livestock productivity in Pakistan', 'authors' => 'Akram, S., Hussain, K., & Ali, M.', 'journal' => 'Livestock Science', 'year' => 2023, 'doi' => '10.1016/j.livsci.2023.105432', 'type' => 'Journal Article', 'citations' => 12],
-    ['title' => 'Socio-economic factors affecting technology adoption among smallholder farmers', 'authors' => 'Aslam, R., Khan, A., & Mehmood, T.', 'journal' => 'Agricultural Systems', 'year' => 2022, 'doi' => '10.1016/j.agsy.2022.103456', 'type' => 'Journal Article', 'citations' => 45],
+    ['title' => 'Climate-resilient wheat varieties for South Asia: A comprehensive review', 'authors' => 'Khan, A., Ahmad, S., & Hassan, N.', 'journal' => 'Field Crops Research', 'year' => 2024, 'doi' => '10.1016/j.fcr.2024.108923', 'type' => 'Journal Article', 'citations' => 15, 'file_path' => '', 'external_link' => ''],
+    ['title' => 'Machine learning approaches for early detection of cotton leaf curl disease', 'authors' => 'Hassan, N., Ali, M., & Qureshi, I.', 'journal' => 'Computers and Electronics in Agriculture', 'year' => 2024, 'doi' => '10.1016/j.compag.2024.107845', 'type' => 'Journal Article', 'citations' => 23, 'file_path' => '', 'external_link' => ''],
+    ['title' => 'Water use efficiency in drip irrigation systems for vegetable crops', 'authors' => 'Mehmood, T., Khan, R., & Akram, S.', 'journal' => 'Agricultural Water Management', 'year' => 2023, 'doi' => '10.1016/j.agwat.2023.108234', 'type' => 'Journal Article', 'citations' => 31, 'file_path' => '', 'external_link' => ''],
+    ['title' => 'Sustainable pest management practices in organic farming systems', 'authors' => 'Qureshi, I., Aslam, R., & Zahra, F.', 'journal' => 'Journal of Integrated Pest Management', 'year' => 2023, 'doi' => '10.1093/jipm/pmad015', 'type' => 'Journal Article', 'citations' => 18, 'file_path' => '', 'external_link' => ''],
+    ['title' => 'Impact of climate change on livestock productivity in Pakistan', 'authors' => 'Akram, S., Hussain, K., & Ali, M.', 'journal' => 'Livestock Science', 'year' => 2023, 'doi' => '10.1016/j.livsci.2023.105432', 'type' => 'Journal Article', 'citations' => 12, 'file_path' => '', 'external_link' => ''],
+    ['title' => 'Socio-economic factors affecting technology adoption among smallholder farmers', 'authors' => 'Aslam, R., Khan, A., & Mehmood, T.', 'journal' => 'Agricultural Systems', 'year' => 2022, 'doi' => '10.1016/j.agsy.2022.103456', 'type' => 'Journal Article', 'citations' => 45, 'file_path' => '', 'external_link' => ''],
 ];
 try {
     $rows = fetchAll(
-        "SELECT title, authors, journal, year, doi, category AS type, citations
+        "SELECT title, authors, journal, year, doi, external_link, category AS type, citations, file_path
          FROM publications WHERE status = 'published'
          ORDER BY year DESC, citations DESC LIMIT 50"
     );
     if (!empty($rows)) {
         $publications = array_map(function ($r) {
             return [
-                'title'     => $r['title'],
-                'authors'   => $r['authors'],
-                'journal'   => $r['journal'] ?? '',
-                'year'      => $r['year'],
-                'doi'       => $r['doi'] ?? '',
-                'type'      => $r['type'] ?? 'Journal Article',
-                'citations' => (int)$r['citations'],
+                'title'         => $r['title'],
+                'authors'       => $r['authors'],
+                'journal'       => $r['journal'] ?? '',
+                'year'          => $r['year'],
+                'doi'           => $r['doi'] ?? '',
+                'external_link' => $r['external_link'] ?? '',
+                'type'          => $r['type'] ?? 'Journal Article',
+                'citations'     => (int)$r['citations'],
+                'file_path'     => $r['file_path'] ?? '',
             ];
         }, $rows);
     }
@@ -89,6 +91,7 @@ try {
             </div>
 
             <!-- Publications -->
+            <h2 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Publication List</h2>
             <div class="space-y-6">
                 <?php foreach ($publications as $index => $pub): ?>
                 <div class="publication-card" data-aos="fade-up" data-aos-delay="<?php echo ($index + 1) * 50; ?>" data-type="<?php echo htmlspecialchars(strtolower($pub['type'] ?? 'journal article')); ?>">
@@ -104,21 +107,36 @@ try {
                                 ][$typeLabel] ?? 'bg-gray-100 text-gray-700';
                                 ?>
                                 <span class="<?php echo $typeBadge; ?> px-2 py-0.5 rounded text-xs font-semibold"><?php echo htmlspecialchars($typeLabel); ?></span>
-                                <span class="text-gray-400 text-xs"><?php echo htmlspecialchars((string)$pub['year']); ?></span>
+                                <span class="text-gray-500 text-xs"><?php echo htmlspecialchars((string)$pub['year']); ?></span>
                             </div>
                             <h3 class="text-base font-bold text-gray-800 mb-1.5 font-poppins leading-snug"><?php echo htmlspecialchars($pub['title']); ?></h3>
                             <p class="text-gray-500 text-sm mb-1"><?php echo htmlspecialchars($pub['authors']); ?></p>
                             <p class="text-green-700 text-sm font-medium"><?php echo htmlspecialchars($pub['journal']); ?></p>
                             <?php if (!empty($pub['doi'])): ?>
-                            <p class="text-gray-400 text-xs mt-1">DOI: <?php echo htmlspecialchars($pub['doi']); ?></p>
+                            <p class="text-gray-500 text-xs mt-1">DOI: <?php echo htmlspecialchars($pub['doi']); ?></p>
                             <?php endif; ?>
                         </div>
                         <div class="flex flex-col items-end gap-3 flex-shrink-0">
                             <span class="bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
                                 <i class="fas fa-quote-right mr-1"></i><?php echo htmlspecialchars((string)$pub['citations']); ?> citations
                             </span>
-                            <?php if (!empty($pub['doi'])): ?>
-                            <a href="https://doi.org/<?php echo htmlspecialchars($pub['doi']); ?>"
+                            <?php if (!empty($pub['file_path'])): ?>
+                            <a href="../admin/public/storage/<?php echo htmlspecialchars($pub['file_path']); ?>"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 bg-red-600 text-white px-3 py-1.5 rounded-lg text-sm hover:bg-red-500 transition font-medium">
+                                <i class="fas fa-file-pdf text-xs"></i>Download PDF
+                            </a>
+                            <?php endif; ?>
+                            <?php
+                            $viewUrl = '';
+                            if (!empty($pub['external_link'])) {
+                                $viewUrl = $pub['external_link'];
+                            } elseif (!empty($pub['doi'])) {
+                                $viewUrl = 'https://doi.org/' . $pub['doi'];
+                            }
+                            ?>
+                            <?php if ($viewUrl): ?>
+                            <a href="<?php echo htmlspecialchars($viewUrl); ?>"
                                target="_blank" rel="noopener noreferrer"
                                class="inline-flex items-center gap-1.5 bg-green-700 text-white px-3 py-1.5 rounded-lg text-sm hover:bg-green-600 transition font-medium">
                                 <i class="fas fa-external-link-alt text-xs"></i>View Paper

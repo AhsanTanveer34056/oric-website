@@ -49,7 +49,7 @@ $seminars = getEventsByType('seminar') ?: $fallback;
                     'National'      => 'bg-green-100 text-green-800',
                 ][$seminar['type']] ?? 'bg-blue-100 text-blue-800';
                 $semImg = !empty($seminar['image'])
-                    ? (strpos($seminar['image'], 'http') === 0 || strpos($seminar['image'], '../') === 0 ? $seminar['image'] : '../storage/' . $seminar['image'])
+                    ? (strpos($seminar['image'], 'http') === 0 || strpos($seminar['image'], '../') === 0 ? $seminar['image'] : '../admin/public/storage/' . $seminar['image'])
                     : $semImgPool[$index % count($semImgPool)];
                 ?>
                 <div class="bg-white rounded-xl shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="<?php echo ($index + 1) * 100; ?>">

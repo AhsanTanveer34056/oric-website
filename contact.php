@@ -49,7 +49,7 @@ $socialYoutube       = getSetting('social_youtube',        'https://youtube.com/
                                 <i class="fas fa-map-marker-alt text-green-700 text-xl"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-gray-800 mb-1">Address</h4>
+                                <h3 class="font-bold text-gray-800 mb-1">Address</h3>
                                 <p class="text-gray-600"><?php echo nl2br(htmlspecialchars($contactAddress)); ?></p>
                             </div>
                         </div>
@@ -59,7 +59,7 @@ $socialYoutube       = getSetting('social_youtube',        'https://youtube.com/
                                 <i class="fas fa-phone text-blue-700 text-xl"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-gray-800 mb-1">Phone</h4>
+                                <h3 class="font-bold text-gray-800 mb-1">Phone</h3>
                                 <p class="text-gray-600"><?php echo htmlspecialchars($contactPhone); ?></p>
                             </div>
                         </div>
@@ -69,7 +69,7 @@ $socialYoutube       = getSetting('social_youtube',        'https://youtube.com/
                                 <i class="fas fa-envelope text-purple-700 text-xl"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-gray-800 mb-1">Email</h4>
+                                <h3 class="font-bold text-gray-800 mb-1">Email</h3>
                                 <p class="text-gray-600">
                                     <a href="mailto:<?php echo htmlspecialchars($contactEmail); ?>" class="hover:text-green-700 transition"><?php echo htmlspecialchars($contactEmail); ?></a><br>
                                     <a href="mailto:<?php echo htmlspecialchars($directorEmail); ?>" class="hover:text-green-700 transition"><?php echo htmlspecialchars($directorEmail); ?></a>
@@ -82,7 +82,7 @@ $socialYoutube       = getSetting('social_youtube',        'https://youtube.com/
                                 <i class="fas fa-clock text-amber-700 text-xl"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-gray-800 mb-1">Office Hours</h4>
+                                <h3 class="font-bold text-gray-800 mb-1">Office Hours</h3>
                                 <p class="text-gray-600">Monday - Friday: 8:00 AM - 4:00 PM<br>
                                 Saturday - Sunday: Closed</p>
                             </div>
@@ -91,26 +91,30 @@ $socialYoutube       = getSetting('social_youtube',        'https://youtube.com/
 
                     <!-- Social Links -->
                     <div class="mt-8">
-                        <h4 class="font-bold text-gray-800 mb-4">Follow Us</h4>
+                        <h3 class="font-bold text-gray-800 mb-4">Follow Us</h3>
                         <div class="flex space-x-4">
                             <?php if ($socialFacebook): ?>
-                            <a href="<?php echo htmlspecialchars($socialFacebook); ?>" target="_blank" rel="noopener" class="w-10 h-10 bg-green-700 text-white rounded-full flex items-center justify-center hover:bg-green-600 transition">
-                                <i class="fab fa-facebook-f"></i>
+                            <a href="<?php echo htmlspecialchars($socialFacebook); ?>" target="_blank" rel="noopener" aria-label="UAF on Facebook"
+                               class="w-10 h-10 bg-green-700 text-white rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i>
                             </a>
                             <?php endif; ?>
                             <?php if ($socialTwitter): ?>
-                            <a href="<?php echo htmlspecialchars($socialTwitter); ?>" target="_blank" rel="noopener" class="w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center hover:bg-blue-400 transition">
-                                <i class="fab fa-twitter"></i>
+                            <a href="<?php echo htmlspecialchars($socialTwitter); ?>" target="_blank" rel="noopener" aria-label="UAF on Twitter"
+                               class="w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center hover:bg-blue-400 transition">
+                                <i class="fab fa-twitter" aria-hidden="true"></i>
                             </a>
                             <?php endif; ?>
                             <?php if ($socialLinkedin): ?>
-                            <a href="<?php echo htmlspecialchars($socialLinkedin); ?>" target="_blank" rel="noopener" class="w-10 h-10 bg-blue-700 text-white rounded-full flex items-center justify-center hover:bg-blue-600 transition">
-                                <i class="fab fa-linkedin-in"></i>
+                            <a href="<?php echo htmlspecialchars($socialLinkedin); ?>" target="_blank" rel="noopener" aria-label="UAF on LinkedIn"
+                               class="w-10 h-10 bg-blue-700 text-white rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
                             </a>
                             <?php endif; ?>
                             <?php if ($socialYoutube): ?>
-                            <a href="<?php echo htmlspecialchars($socialYoutube); ?>" target="_blank" rel="noopener" class="w-10 h-10 bg-red-600 text-white rounded-full flex items-center justify-center hover:bg-red-500 transition">
-                                <i class="fab fa-youtube"></i>
+                            <a href="<?php echo htmlspecialchars($socialYoutube); ?>" target="_blank" rel="noopener" aria-label="UAF on YouTube"
+                               class="w-10 h-10 bg-red-600 text-white rounded-full flex items-center justify-center hover:bg-red-500 transition">
+                                <i class="fab fa-youtube" aria-hidden="true"></i>
                             </a>
                             <?php endif; ?>
                         </div>
@@ -193,7 +197,7 @@ $socialYoutube       = getSetting('social_youtube',        'https://youtube.com/
                     <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-user-tie text-green-700 text-2xl"></i>
                     </div>
-                    <h4 class="font-bold text-gray-800">Director ORIC</h4>
+                    <h3 class="font-bold text-gray-800">Director ORIC</h3>
                     <?php if ($directorName): ?><p class="text-gray-600 text-sm mb-2"><?php echo htmlspecialchars($directorName); ?></p><?php endif; ?>
                     <a href="mailto:<?php echo htmlspecialchars($directorEmail); ?>" class="text-green-700 text-sm hover:underline"><?php echo htmlspecialchars($directorEmail); ?></a>
                 </div>
@@ -201,7 +205,7 @@ $socialYoutube       = getSetting('social_youtube',        'https://youtube.com/
                     <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-flask text-blue-700 text-2xl"></i>
                     </div>
-                    <h4 class="font-bold text-gray-800">Research Coordinator</h4>
+                    <h3 class="font-bold text-gray-800">Research Coordinator</h3>
                     <p class="text-gray-600 text-sm mb-2">Dr. Sarah Ahmad</p>
                     <a href="mailto:dd.research@uaf.edu.pk" class="text-blue-700 text-sm hover:underline">dd.research@uaf.edu.pk</a>
                 </div>
@@ -209,7 +213,7 @@ $socialYoutube       = getSetting('social_youtube',        'https://youtube.com/
                     <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-lightbulb text-purple-700 text-2xl"></i>
                     </div>
-                    <h4 class="font-bold text-gray-800">Innovation Manager</h4>
+                    <h3 class="font-bold text-gray-800">Innovation Manager</h3>
                     <p class="text-gray-600 text-sm mb-2">Dr. Kamran Hussain</p>
                     <a href="mailto:manager.ic@uaf.edu.pk" class="text-purple-700 text-sm hover:underline">manager.ic@uaf.edu.pk</a>
                 </div>

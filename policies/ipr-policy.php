@@ -41,7 +41,7 @@ try {
                 <?php if ($policyDoc): ?>
                 <?php
                 $docHref = '#';
-                if (!empty($policyDoc['file_path']))         $docHref = '../storage/' . $policyDoc['file_path'];
+                if (!empty($policyDoc['file_path']))         $docHref = '../admin/public/storage/' . $policyDoc['file_path'];
                 elseif (!empty($policyDoc['external_link'])) $docHref = $policyDoc['external_link'];
                 ?>
                 <div class="bg-gray-50 p-6 rounded-xl mb-8 flex items-center justify-between" data-aos="fade-up">

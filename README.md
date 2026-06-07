@@ -72,7 +72,9 @@ Edit `includes/db_connect.php` with your credentials.
 ```bash
 cd admin
 cp .env.example .env
-# Edit .env: set DB_DATABASE, DB_USERNAME, DB_PASSWORD, MAIL_* settings
+# Edit .env: set DB_DATABASE, DB_USERNAME, DB_PASSWORD
+# Set MAIL_HOST, MAIL_USERNAME, MAIL_PASSWORD for admin password-reset emails
+# (frontend contact/newsletter emails use PHP mail() — configure XAMPP sendmail)
 composer install
 php artisan key:generate
 php artisan migrate
@@ -105,7 +107,7 @@ Three-tier RBAC enforced by the `CheckRole` middleware and route groups:
 | `director` | All of the above + create / edit / delete all content (events, publications, projects, patents, news, etc.) |
 | `super_admin` | All of the above + manage users, view/clear activity log |
 
-Default seeded account: `admin@uaf.edu.pk` / `password` — **change this immediately in production**.
+Default seeded account: `admin@uaf.edu.pk` / `Admin@1234` — **change this immediately in production**.
 
 ---
 

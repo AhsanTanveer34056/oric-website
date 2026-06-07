@@ -33,7 +33,7 @@ try {
         $centerIdx = 0;
         $centers = array_map(function ($r) use ($centerImgPool, &$centerIdx) {
             $img = !empty($r['image'])
-                ? (strpos($r['image'], 'http') === 0 ? $r['image'] : '../storage/' . $r['image'])
+                ? (strpos($r['image'], 'http') === 0 ? $r['image'] : '../admin/public/storage/' . $r['image'])
                 : $centerImgPool[$centerIdx % count($centerImgPool)];
             $centerIdx++;
             return [

@@ -12,7 +12,8 @@
 </div>
 
 <div class="bg-white rounded-xl shadow-md overflow-hidden">
-    <table class="w-full text-sm">
+    <div class="overflow-x-auto">
+    <table class="w-full min-w-max text-sm">
         <thead class="bg-gray-50 border-b">
             <tr>
                 <th class="px-6 py-3 text-left font-semibold text-gray-600">Title</th>
@@ -51,13 +52,18 @@
                     </span>
                 </td>
                 <td class="px-6 py-4">
-                    <div class="flex gap-2">
-                        <a href="{{ route('admin.news.edit', $item) }}" class="text-blue-600 hover:text-blue-800">
-                            <i class="fas fa-edit"></i>
+                    <div class="flex items-center gap-2">
+                        <a href="{{ route('admin.news.edit', $item) }}"
+                           class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 transition">
+                            <i class="fas fa-edit"></i> Edit
                         </a>
-                        <form method="POST" action="{{ route('admin.news.destroy', $item) }}" onsubmit="return confirm('Delete this news item?')">
+                        <form method="POST" action="{{ route('admin.news.destroy', $item) }}"
+                              onsubmit="return confirm('Delete this news item? This cannot be undone.')">
                             @csrf @method('DELETE')
-                            <button type="submit" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                            <button type="submit"
+                                    class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-red-50 text-red-700 hover:bg-red-100 transition">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
                         </form>
                     </div>
                 </td>
@@ -69,6 +75,7 @@
             @endforelse
         </tbody>
     </table>
+    </div>
     <div class="px-6 py-4 border-t">{{ $news->links() }}</div>
 </div>
 @endsection

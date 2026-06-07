@@ -34,7 +34,7 @@ try {
     // Determine target URL
     if (!empty($row['file_path'])) {
         // Serve via PHP to keep file inside storage/ unexposed to direct URL guessing
-        $filePath = __DIR__ . '/../storage/app/public/' . $row['file_path'];
+        $filePath = __DIR__ . '/../admin/storage/app/public/' . $row['file_path'];
         if (file_exists($filePath)) {
             $finfo = new finfo(FILEINFO_MIME_TYPE);
             $mime = $finfo->file($filePath) ?: 'application/octet-stream';
@@ -48,7 +48,7 @@ try {
             exit;
         }
         // Fallback: redirect to public storage URL
-        $publicHref = '../storage/' . $row['file_path'];
+        $publicHref = '../admin/public/storage/' . $row['file_path'];
         header('Location: ' . $publicHref);
         exit;
     } elseif (!empty($row['external_link'])) {

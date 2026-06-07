@@ -18,11 +18,15 @@ $recent_news = getRecentNews(3);
                     <div class="mb-5">
                         <a href="<?php echo getBaseUrl(); ?>index.php" aria-label="UAF ORIC Home"
                            class="inline-block bg-white rounded-xl p-2">
-                            <img src="<?php echo getBaseUrl(); ?>assets/images/LOGOS/footer-logo.png"
-                                 alt="UAF ORIC – Office of Research, Innovation & Commercialization"
-                                 class="h-14 w-auto"
-                                 style="filter: brightness(1.07);"
-                                 loading="lazy">
+                            <picture>
+                                <source srcset="<?php echo getBaseUrl(); ?>assets/images/LOGOS/footer-logo.webp" type="image/webp">
+                                <img src="<?php echo getBaseUrl(); ?>assets/images/LOGOS/footer-logo.png"
+                                     alt="UAF ORIC – Office of Research, Innovation & Commercialization"
+                                     width="800" height="260"
+                                     class="h-14 w-auto"
+                                     style="filter: brightness(1.07);"
+                                     loading="lazy">
+                            </picture>
                         </a>
                     </div>
                     
@@ -54,7 +58,7 @@ $recent_news = getRecentNews(3);
 
                 <!-- Column 2: Quick Links -->
                 <div data-aos="fade-up" data-aos-delay="200">
-                    <h4 class="text-lg font-bold mb-4 font-poppins">Quick Links</h4>
+                    <h3 class="text-lg font-bold mb-4 font-poppins">Quick Links</h3>
                     <ul class="space-y-3">
                         <li>
                             <a href="<?php echo getBaseUrl(); ?>research/projects.php" class="text-primary-200 hover:text-white transition-colors duration-300 focus-visible rounded px-2 py-1 -ml-2 text-sm">Research Portal</a>
@@ -69,7 +73,7 @@ $recent_news = getRecentNews(3);
                             <a href="<?php echo getBaseUrl(); ?>events/workshops.php" class="text-primary-200 hover:text-white transition-colors duration-300 focus-visible rounded px-2 py-1 -ml-2 text-sm">Events Calendar</a>
                         </li>
                         <li>
-                            <a href="<?php echo getBaseUrl(); ?>innovation/commercialization.php" class="text-primary-200 hover:text-white transition-colors duration-300 focus-visible rounded px-2 py-1 -ml-2 text-sm">Success Stories</a>
+                            <a href="<?php echo getBaseUrl(); ?>research/success-stories.php" class="text-primary-200 hover:text-white transition-colors duration-300 focus-visible rounded px-2 py-1 -ml-2 text-sm">Success Stories</a>
                         </li>
                         <li>
                             <a href="<?php echo getBaseUrl(); ?>contact.php" class="text-primary-200 hover:text-white transition-colors duration-300 focus-visible rounded px-2 py-1 -ml-2 text-sm">Contact Directory</a>
@@ -79,7 +83,7 @@ $recent_news = getRecentNews(3);
 
                 <!-- Column 3: Resources -->
                 <div data-aos="fade-up" data-aos-delay="300">
-                    <h4 class="text-lg font-bold mb-4 font-poppins">Resources</h4>
+                    <h3 class="text-lg font-bold mb-4 font-poppins">Resources</h3>
                     <ul class="space-y-3">
                         <li>
                             <a href="<?php echo getBaseUrl(); ?>resources/proposal-toolkit.php" class="text-primary-200 hover:text-white transition-colors duration-300 focus-visible rounded px-2 py-1 -ml-2 text-sm">Proposal Toolkit</a>
@@ -104,7 +108,7 @@ $recent_news = getRecentNews(3);
 
                 <!-- Column 4: Newsletter -->
                 <div data-aos="fade-up" data-aos-delay="400">
-                    <h4 class="text-lg font-bold mb-4 font-poppins">Stay Updated</h4>
+                    <h3 class="text-lg font-bold mb-4 font-poppins">Stay Updated</h3>
                     <p class="text-primary-200 mb-4 text-sm leading-relaxed">
                         Subscribe to our newsletter for the latest research opportunities, events, and announcements.
                     </p>

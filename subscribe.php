@@ -68,6 +68,7 @@ try {
             update('newsletter_subscribers', $reactivateData, 'id = :id', ['id' => $existing['id']]);
             $msg = 'Welcome back! Your subscription has been reactivated.';
         }
+        unset($_SESSION['csrf_token']);
         if (isAjax()) {
             jsonResponse(true, $msg);
         }
