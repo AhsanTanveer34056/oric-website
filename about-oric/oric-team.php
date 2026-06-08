@@ -38,6 +38,14 @@ function teamPhoto(array $m, string $defaultPhoto): string {
     if (!empty($m['image'])) {
         return strpos($m['image'], 'http') === 0 ? $m['image'] : '../admin/public/storage/' . $m['image'];
     }
+    // Check local team assets by slugified name (e.g. "Dr. Ali" → dr-ali.jpg)
+    $slug = strtolower(preg_replace('/[^a-z0-9]+/i', '-', trim($m['name'])));
+    foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+        $local = __DIR__ . '/../assets/images/about-oric/team/' . $slug . '.' . $ext;
+        if (file_exists($local)) {
+            return '../assets/images/about-oric/team/' . $slug . '.' . $ext;
+        }
+    }
     return $defaultPhoto . urlencode($m['name']);
 }
 ?>
@@ -80,7 +88,8 @@ function teamPhoto(array $m, string $defaultPhoto): string {
                         <h3 class="text-xl font-bold text-gray-800 mb-1 font-poppins"><?php echo htmlspecialchars($m['name']); ?></h3>
                         <p class="text-green-700 font-medium mb-2"><?php echo htmlspecialchars($m['designation']); ?></p>
                         <?php if (!empty($m['qualification'])): ?><p class="text-gray-600 text-sm mb-1"><i class="fas fa-graduation-cap mr-2 text-gray-400"></i><?php echo htmlspecialchars($m['qualification']); ?></p><?php endif; ?>
-                        <?php if (!empty($m['experience'])): ?><p class="text-gray-600 text-sm mb-4"><i class="fas fa-briefcase mr-2 text-gray-400"></i><?php echo htmlspecialchars($m['experience']); ?></p><?php endif; ?>
+                        <?php if (!empty($m['experience'])): ?><p class="text-gray-600 text-sm mb-2"><i class="fas fa-briefcase mr-2 text-gray-400"></i><?php echo htmlspecialchars($m['experience']); ?></p><?php endif; ?>
+                        <?php if (!empty($m['bio'])): ?><p class="text-gray-500 text-sm mb-3 leading-relaxed"><?php echo htmlspecialchars($m['bio']); ?></p><?php endif; ?>
                         <div class="team-social">
                             <?php if (!empty($m['linkedin'])): ?><a href="<?php echo htmlspecialchars($m['linkedin']); ?>" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a><?php endif; ?>
                             <?php if (!empty($m['twitter'])): ?><a href="<?php echo htmlspecialchars($m['twitter']); ?>" aria-label="Twitter" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a><?php endif; ?>
@@ -128,96 +137,42 @@ function teamPhoto(array $m, string $defaultPhoto): string {
                 <p class="text-gray-600 max-w-2xl mx-auto">Research coordinators from various faculties at UAF</p>
             </div>
 
+            <?php
+            $displayCoordinators = !empty($coordinators) ? $coordinators : [
+                ['name' => 'Dr. Aslam Khan',   'designation' => 'Faculty of Agriculture',          'email' => 'agriculture.rc@uaf.edu.pk'],
+                ['name' => 'Dr. Nadia Hassan', 'designation' => 'Faculty of CS & IT',              'email' => 'cs.rc@uaf.edu.pk'],
+                ['name' => 'Dr. Imran Qureshi','designation' => 'Faculty of Sciences',             'email' => 'science.rc@uaf.edu.pk'],
+                ['name' => 'Dr. Tariq Mehmood','designation' => 'Faculty of Agri. Engineering',    'email' => 'engg.rc@uaf.edu.pk'],
+                ['name' => 'Dr. Saima Akram',  'designation' => 'Faculty of Veterinary Sciences',  'email' => 'vets.rc@uaf.edu.pk'],
+                ['name' => 'Dr. Rabia Aslam',  'designation' => 'Faculty of Social Sciences',      'email' => 'social.rc@uaf.edu.pk'],
+            ];
+            $iconColors = [
+                'bg-green-100 text-green-700', 'bg-blue-100 text-blue-700',
+                'bg-purple-100 text-purple-700', 'bg-amber-100 text-amber-700',
+                'bg-rose-100 text-rose-700', 'bg-teal-100 text-teal-700',
+            ];
+            $icons = ['fa-seedling','fa-laptop-code','fa-dna','fa-tractor','fa-leaf','fa-chart-bar'];
+            ?>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-gray-50 p-6 rounded-xl" data-aos="fade-up" data-aos-delay="100">
+                <?php foreach ($displayCoordinators as $i => $coord): ?>
+                <?php $ic = $iconColors[$i % count($iconColors)]; $icn = $icons[$i % count($icons)]; ?>
+                <div class="bg-gray-50 p-6 rounded-xl" data-aos="fade-up" data-aos-delay="<?php echo ($i + 1) * 100; ?>">
                     <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
-                            <i class="fas fa-seedling text-green-700"></i>
+                        <div class="w-12 h-12 <?php echo explode(' ', $ic)[0]; ?> rounded-full flex items-center justify-center mr-4">
+                            <i class="fas <?php echo $icn; ?> <?php echo explode(' ', $ic)[1]; ?>"></i>
                         </div>
                         <div>
-                            <h4 class="font-bold text-gray-800">Faculty of Agriculture</h4>
-                            <p class="text-gray-600 text-sm">Dr. Aslam Khan</p>
+                            <h4 class="font-bold text-gray-800"><?php echo htmlspecialchars($coord['designation']); ?></h4>
+                            <p class="text-gray-600 text-sm"><?php echo htmlspecialchars($coord['name']); ?></p>
                         </div>
                     </div>
-                    <a href="mailto:agriculture.rc@uaf.edu.pk" class="text-green-700 text-sm hover:underline">
-                        <i class="fas fa-envelope mr-1"></i>agriculture.rc@uaf.edu.pk
+                    <?php if (!empty($coord['email'])): ?>
+                    <a href="mailto:<?php echo htmlspecialchars($coord['email']); ?>" class="<?php echo explode(' ', $ic)[1]; ?> text-sm hover:underline">
+                        <i class="fas fa-envelope mr-1"></i><?php echo htmlspecialchars($coord['email']); ?>
                     </a>
+                    <?php endif; ?>
                 </div>
-
-                <div class="bg-gray-50 p-6 rounded-xl" data-aos="fade-up" data-aos-delay="200">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
-                            <i class="fas fa-laptop-code text-blue-700"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-800">Faculty of CS & IT</h4>
-                            <p class="text-gray-600 text-sm">Dr. Nadia Hassan</p>
-                        </div>
-                    </div>
-                    <a href="mailto:cs.rc@uaf.edu.pk" class="text-blue-700 text-sm hover:underline">
-                        <i class="fas fa-envelope mr-1"></i>cs.rc@uaf.edu.pk
-                    </a>
-                </div>
-
-                <div class="bg-gray-50 p-6 rounded-xl" data-aos="fade-up" data-aos-delay="300">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
-                            <i class="fas fa-dna text-purple-700"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-800">Faculty of Sciences</h4>
-                            <p class="text-gray-600 text-sm">Dr. Imran Qureshi</p>
-                        </div>
-                    </div>
-                    <a href="mailto:science.rc@uaf.edu.pk" class="text-purple-700 text-sm hover:underline">
-                        <i class="fas fa-envelope mr-1"></i>science.rc@uaf.edu.pk
-                    </a>
-                </div>
-
-                <div class="bg-gray-50 p-6 rounded-xl" data-aos="fade-up" data-aos-delay="400">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mr-4">
-                            <i class="fas fa-tractor text-amber-700"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-800">Faculty of Agri. Engineering</h4>
-                            <p class="text-gray-600 text-sm">Dr. Tariq Mehmood</p>
-                        </div>
-                    </div>
-                    <a href="mailto:engg.rc@uaf.edu.pk" class="text-amber-700 text-sm hover:underline">
-                        <i class="fas fa-envelope mr-1"></i>engg.rc@uaf.edu.pk
-                    </a>
-                </div>
-
-                <div class="bg-gray-50 p-6 rounded-xl" data-aos="fade-up" data-aos-delay="500">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-rose-100 rounded-full flex items-center justify-center mr-4">
-                            <i class="fas fa-leaf text-rose-700"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-800">Faculty of Veterinary Sciences</h4>
-                            <p class="text-gray-600 text-sm">Dr. Saima Akram</p>
-                        </div>
-                    </div>
-                    <a href="mailto:vets.rc@uaf.edu.pk" class="text-rose-700 text-sm hover:underline">
-                        <i class="fas fa-envelope mr-1"></i>vets.rc@uaf.edu.pk
-                    </a>
-                </div>
-
-                <div class="bg-gray-50 p-6 rounded-xl" data-aos="fade-up" data-aos-delay="600">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center mr-4">
-                            <i class="fas fa-chart-bar text-teal-700"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-800">Faculty of Social Sciences</h4>
-                            <p class="text-gray-600 text-sm">Dr. Rabia Aslam</p>
-                        </div>
-                    </div>
-                    <a href="mailto:social.rc@uaf.edu.pk" class="text-teal-700 text-sm hover:underline">
-                        <i class="fas fa-envelope mr-1"></i>social.rc@uaf.edu.pk
-                    </a>
-                </div>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>

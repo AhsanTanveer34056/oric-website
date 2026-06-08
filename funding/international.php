@@ -13,14 +13,13 @@ $international_programs = [
 try {
     $rows = fetchAll(
         "SELECT title, organization AS country, description,
-                COALESCE(deadline_date, deadline) AS deadline,
-                budget, type AS focus, application_link AS link, status
+                deadline, budget, status AS focus, application_link AS link
          FROM funding_opportunities
          WHERE status IN ('active','upcoming')
-         AND (type LIKE '%international%' OR type LIKE '%International%'
-              OR organization NOT LIKE '%HEC%' AND organization NOT LIKE '%PSF%'
-              AND organization NOT LIKE '%Pakistan%' AND organization NOT LIKE '%Industry%')
-         ORDER BY COALESCE(deadline_date, deadline) ASC
+         AND organization NOT LIKE '%HEC%'
+         AND organization NOT LIKE '%PSF%'
+         AND organization NOT LIKE '%Pakistan Science%'
+         ORDER BY deadline ASC
          LIMIT 8"
     );
     if (!empty($rows)) {

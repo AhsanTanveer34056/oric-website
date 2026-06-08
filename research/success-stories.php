@@ -17,7 +17,7 @@ $stories = [
         'description' => 'Natural pest control solution developed from indigenous plant extracts now sold under the brand "CropShield" by BioCure Pakistan. Adopted by 500+ farms across Sindh and Punjab.',
         'researcher_name' => 'Dr. Imran Qureshi',
         'faculty' => 'Faculty of Sciences',
-        'patent_status' => 'Patent Filed',
+        'patent_status' => 'Filed',
         'image' => '../assets/images/stories/story-biopesticide.jpg',
     ],
     [
@@ -68,11 +68,12 @@ try {
 } catch (Exception $e) { /* use fallback */ }
 
 $badgeClasses = [
-    'Commercialized' => 'bg-blue-100 text-blue-800',
-    'Patent Filed'   => 'bg-green-100 text-green-800',
-    'Published'      => 'bg-purple-100 text-purple-800',
-    'Granted'        => 'bg-teal-100 text-teal-800',
-    'Filed'          => 'bg-yellow-100 text-yellow-800',
+    'Commercialized'    => 'bg-blue-100 text-blue-800',
+    'Filed'             => 'bg-green-100 text-green-800',
+    'Patent Filed'      => 'bg-green-100 text-green-800',
+    'Published'         => 'bg-purple-100 text-purple-800',
+    'Granted'           => 'bg-teal-100 text-teal-800',
+    'Under Examination' => 'bg-amber-100 text-amber-800',
 ];
 $placeholder = '../assets/images/success-placeholder.jpg';
 ?>
@@ -128,7 +129,7 @@ $placeholder = '../assets/images/success-placeholder.jpg';
         <div class="container mx-auto px-4 flex flex-wrap gap-3 justify-center" id="story-filters">
             <button class="story-filter px-5 py-2 bg-green-700 text-white rounded-full text-sm font-medium" data-filter="all">All Stories</button>
             <button class="story-filter px-5 py-2 bg-white border text-gray-700 rounded-full text-sm font-medium hover:bg-green-50 transition" data-filter="Commercialized">Commercialized</button>
-            <button class="story-filter px-5 py-2 bg-white border text-gray-700 rounded-full text-sm font-medium hover:bg-green-50 transition" data-filter="Patent Filed">Patent Filed</button>
+            <button class="story-filter px-5 py-2 bg-white border text-gray-700 rounded-full text-sm font-medium hover:bg-green-50 transition" data-filter="Filed">Filed / Patent Filed</button>
             <button class="story-filter px-5 py-2 bg-white border text-gray-700 rounded-full text-sm font-medium hover:bg-green-50 transition" data-filter="Published">Published</button>
         </div>
     </section>
@@ -228,7 +229,11 @@ document.addEventListener("DOMContentLoaded", function () {
             this.classList.remove("bg-white","border","text-gray-700");
             var f = this.dataset.filter;
             cards.forEach(function (card) {
-                card.style.display = (f === "all" || card.dataset.status === f) ? "" : "none";
+                var s = card.dataset.status || "";
+                var show = f === "all"
+                    || (f === "Filed" && (s === "Filed" || s === "Patent Filed"))
+                    || s === f;
+                card.style.display = show ? "" : "none";
             });
         });
     });

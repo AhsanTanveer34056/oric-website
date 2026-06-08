@@ -16,12 +16,14 @@ class NewsAnnouncement extends Model
         'featured',
         'image',
         'publish_date',
+        'deadline',
         'status',
     ];
 
     protected $casts = [
         'publish_date' => 'date',
-        'featured' => 'boolean',
+        'deadline'     => 'date',
+        'featured'     => 'boolean',
     ];
 
     public function scopePublished($query)

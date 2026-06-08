@@ -4,10 +4,10 @@ include '../includes/header.php';
 include '../includes/navbar.php';
 
 $stories = [
-    ['title' => 'Smart Irrigation Controller', 'description' => 'IoT-based controller reduces water usage by 40%. Licensed to AquaTech Solutions for commercial production across Punjab.', 'researcher_name' => 'Dr. Tariq Mehmood', 'faculty' => 'Faculty of Agri. Engineering', 'patent_status' => 'Commercialized'],
-    ['title' => 'BioPesticide Formula BPF-7', 'description' => 'Natural pest control solution now sold under the brand "CropShield" by BioCure Pakistan. Adopted by 500+ farms.', 'researcher_name' => 'Dr. Imran Qureshi', 'faculty' => 'Faculty of Sciences', 'patent_status' => 'Patent Filed'],
-    ['title' => 'Climate-Resilient Wheat W-2024', 'description' => 'Disease-resistant variety increasing yield by 25%. Adopted by Punjab Seed Corporation for large-scale distribution.', 'researcher_name' => 'Dr. Aslam Khan', 'faculty' => 'Faculty of Agriculture', 'patent_status' => 'Published'],
-    ['title' => 'AI Crop Disease Detector', 'description' => 'Mobile app using machine learning to identify crop diseases from photos. Deployed by 10,000+ farmers across Pakistan.', 'researcher_name' => 'Dr. Nadia Hassan', 'faculty' => 'Faculty of CS & IT', 'patent_status' => 'Commercialized'],
+    ['title' => 'Smart Irrigation Controller',   'description' => 'IoT-based controller reduces water usage by 40%. Licensed to AquaTech Solutions for commercial production across Punjab.', 'researcher_name' => 'Dr. Tariq Mehmood', 'faculty' => 'Faculty of Agri. Engineering', 'patent_status' => 'Commercialized'],
+    ['title' => 'BioPesticide Formula BPF-7',     'description' => 'Natural pest control solution now sold under the brand "CropShield" by BioCure Pakistan. Adopted by 500+ farms.',         'researcher_name' => 'Dr. Imran Qureshi',  'faculty' => 'Faculty of Sciences',        'patent_status' => 'Filed'],
+    ['title' => 'Climate-Resilient Wheat W-2024', 'description' => 'Disease-resistant variety increasing yield by 25%. Adopted by Punjab Seed Corporation for large-scale distribution.',       'researcher_name' => 'Dr. Aslam Khan',     'faculty' => 'Faculty of Agriculture',     'patent_status' => 'Published'],
+    ['title' => 'AI Crop Disease Detector',       'description' => 'Mobile app using machine learning to identify crop diseases from photos. Deployed by 10,000+ farmers across Pakistan.',     'researcher_name' => 'Dr. Nadia Hassan',   'faculty' => 'Faculty of CS & IT',         'patent_status' => 'Commercialized'],
 ];
 try {
     $rows = fetchAll(
@@ -124,9 +124,11 @@ try {
 
             <?php
             $storyBadgeColors = [
-                'Patent Filed'   => 'bg-green-100 text-green-800',
-                'Commercialized' => 'bg-blue-100 text-blue-800',
-                'Published'      => 'bg-purple-100 text-purple-800',
+                'Filed'             => 'bg-green-100 text-green-800',
+                'Under Examination' => 'bg-amber-100 text-amber-800',
+                'Published'         => 'bg-purple-100 text-purple-800',
+                'Granted'           => 'bg-blue-100 text-blue-800',
+                'Commercialized'    => 'bg-indigo-100 text-indigo-800',
             ];
             ?>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">

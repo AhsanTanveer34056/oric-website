@@ -12,7 +12,7 @@ try {
     $rows = fetchAll(
         "SELECT title, description, researcher_name AS partner, YEAR(created_at) AS year
          FROM success_stories
-         WHERE status = 'published' AND patent_status IN ('Commercialized','Patent Filed')
+         WHERE status = 'published' AND patent_status IN ('Commercialized','Filed','Granted')
          ORDER BY id DESC LIMIT 4"
     );
     if (!empty($rows)) {

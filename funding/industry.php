@@ -17,13 +17,14 @@ $industry_opportunities = [];
 try {
     $rows = fetchAll(
         "SELECT title, organization, description,
-                COALESCE(deadline_date, deadline) AS deadline,
-                budget, application_link AS link, status
+                deadline, budget, application_link AS link, status
          FROM funding_opportunities
          WHERE status IN ('active','upcoming')
-         AND (type LIKE '%[Ii]ndustry%' OR type LIKE '%[Cc]orporate%'
-              OR funding_source LIKE '%[Ii]ndustry%')
-         ORDER BY COALESCE(deadline_date, deadline) ASC
+         AND (organization LIKE '%Industry%' OR organization LIKE '%Ltd%'
+              OR organization LIKE '%Corporation%' OR organization LIKE '%Company%'
+              OR organization LIKE '%Engro%' OR organization LIKE '%Nestle%'
+              OR organization LIKE '%Unilever%')
+         ORDER BY deadline ASC
          LIMIT 6"
     );
     if (!empty($rows)) {

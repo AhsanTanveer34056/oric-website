@@ -11,13 +11,12 @@ $psf_programs = [
 
 try {
     $rows = fetchAll(
-        "SELECT title, description, COALESCE(deadline_date, deadline) AS deadline,
-                budget, type AS focus, application_link AS link, status
+        "SELECT title, description, deadline,
+                budget, organization AS focus, application_link AS link, status
          FROM funding_opportunities
          WHERE status IN ('active','upcoming')
-         AND (organization LIKE '%PSF%' OR organization LIKE '%Pakistan Science%'
-              OR type LIKE '%PSF%')
-         ORDER BY COALESCE(deadline_date, deadline) ASC"
+         AND (organization LIKE '%PSF%' OR organization LIKE '%Pakistan Science%')
+         ORDER BY deadline ASC"
     );
     if (!empty($rows)) {
         $psf_programs = array_map(function ($r) {

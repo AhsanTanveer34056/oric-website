@@ -11,6 +11,19 @@ $projects = [
     ['title' => 'Sustainable Pest Management', 'pi' => 'Dr. Imran Qureshi', 'faculty' => 'Faculty of Sciences', 'funding' => 'Industry - Engro', 'budget' => '8.5 Million PKR', 'duration' => '2024-2025', 'status' => 'Active', 'description' => 'Biological pest control methods to reduce chemical pesticide usage.'],
     ['title' => 'Rural Development Studies', 'pi' => 'Dr. Rabia Aslam', 'faculty' => 'Faculty of Social Sciences', 'funding' => 'HEC - NRPU', 'budget' => '6.0 Million PKR', 'duration' => '2023-2025', 'status' => 'Active', 'description' => 'Socio-economic impact assessment of agricultural interventions in rural Punjab.'],
 ];
+$stats = ['active' => 0, 'completed' => 0, 'pending' => 0, 'total' => 0];
+try {
+    $sr = fetchOne("SELECT
+        SUM(status='active') AS active,
+        SUM(status='completed') AS completed,
+        SUM(status='pending') AS pending,
+        COUNT(*) AS total
+        FROM research_projects");
+    if ($sr) {
+        $stats = ['active'=>(int)$sr['active'],'completed'=>(int)$sr['completed'],'pending'=>(int)$sr['pending'],'total'=>(int)$sr['total']];
+    }
+} catch (Exception $e) {}
+
 try {
     $rows = fetchAll(
         "SELECT title, pi_name AS pi, faculty, funding_source AS funding,
@@ -62,20 +75,20 @@ try {
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div class="text-center" data-aos="fade-up" data-aos-delay="100">
-                    <div class="text-3xl font-bold text-green-700">45+</div>
+                    <div class="text-3xl font-bold text-green-700"><?php echo $stats['active'] ?: '45'; ?>+</div>
                     <p class="text-gray-600 text-sm">Active Projects</p>
                 </div>
                 <div class="text-center" data-aos="fade-up" data-aos-delay="200">
-                    <div class="text-3xl font-bold text-blue-700">120+</div>
+                    <div class="text-3xl font-bold text-blue-700"><?php echo $stats['completed'] ?: '120'; ?>+</div>
                     <p class="text-gray-600 text-sm">Completed Projects</p>
                 </div>
                 <div class="text-center" data-aos="fade-up" data-aos-delay="300">
-                    <div class="text-3xl font-bold text-purple-700">2.5B+</div>
-                    <p class="text-gray-600 text-sm">PKR Funding</p>
+                    <div class="text-3xl font-bold text-purple-700"><?php echo $stats['total'] ?: '165'; ?>+</div>
+                    <p class="text-gray-600 text-sm">Total Projects</p>
                 </div>
                 <div class="text-center" data-aos="fade-up" data-aos-delay="400">
-                    <div class="text-3xl font-bold text-amber-700">50+</div>
-                    <p class="text-gray-600 text-sm">Funding Agencies</p>
+                    <div class="text-3xl font-bold text-amber-700"><?php echo $stats['pending'] ?: '0'; ?></div>
+                    <p class="text-gray-600 text-sm">Pending Review</p>
                 </div>
             </div>
         </div>

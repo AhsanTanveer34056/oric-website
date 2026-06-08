@@ -23,13 +23,14 @@ class NewsAnnouncementController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'content' => 'required|string',
-            'type' => 'required|in:news,announcement,event',
-            'featured' => 'nullable|boolean',
+            'title'        => 'required|string|max:255',
+            'content'      => 'required|string',
+            'type'         => 'required|in:news,announcement,event',
+            'featured'     => 'nullable|boolean',
             'publish_date' => 'required|date',
-            'status' => 'required|in:published,draft',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'deadline'     => 'nullable|date|after_or_equal:publish_date',
+            'status'       => 'required|in:published,draft',
+            'image'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         $validated['featured'] = $request->boolean('featured');
@@ -52,13 +53,14 @@ class NewsAnnouncementController extends Controller
     public function update(Request $request, NewsAnnouncement $news)
     {
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'content' => 'required|string',
-            'type' => 'required|in:news,announcement,event',
-            'featured' => 'nullable|boolean',
+            'title'        => 'required|string|max:255',
+            'content'      => 'required|string',
+            'type'         => 'required|in:news,announcement,event',
+            'featured'     => 'nullable|boolean',
             'publish_date' => 'required|date',
-            'status' => 'required|in:published,draft',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'deadline'     => 'nullable|date|after_or_equal:publish_date',
+            'status'       => 'required|in:published,draft',
+            'image'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         $validated['featured'] = $request->boolean('featured');

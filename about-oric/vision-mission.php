@@ -50,12 +50,7 @@ include '../includes/navbar.php';
                     </div>
                 </div>
                 <div data-aos="fade-left">
-                    <div class="rounded-xl shadow-lg w-full overflow-hidden" style="background: linear-gradient(135deg, #14532d 0%, #16a34a 60%, #bbf7d0 100%); min-height: 320px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem; padding:2rem;">
-                        <div style="width:80px;height:80px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
-                            <i class="fas fa-eye" style="font-size:2.5rem;color:rgba(255,255,255,0.8);"></i>
-                        </div>
-                        <p style="color:rgba(255,255,255,0.7);font-size:0.875rem;text-align:center;">Upload a vision image via the admin panel</p>
-                    </div>
+                    <img src="../assets/images/about-oric/vision.jpg" alt="Our Vision" class="rounded-xl shadow-lg w-full object-cover" style="min-height:320px;max-height:400px;">
                 </div>
             </div>
         </div>
@@ -66,12 +61,7 @@ include '../includes/navbar.php';
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div class="order-2 lg:order-1" data-aos="fade-right">
-                    <div class="rounded-xl shadow-lg w-full overflow-hidden" style="background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 60%, #bfdbfe 100%); min-height: 320px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem; padding:2rem;">
-                        <div style="width:80px;height:80px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
-                            <i class="fas fa-bullseye" style="font-size:2.5rem;color:rgba(255,255,255,0.8);"></i>
-                        </div>
-                        <p style="color:rgba(255,255,255,0.7);font-size:0.875rem;text-align:center;">Upload a mission image via the admin panel</p>
-                    </div>
+                    <img src="../assets/images/about-oric/mission.jpg" alt="Our Mission" class="rounded-xl shadow-lg w-full object-cover" style="min-height:320px;max-height:400px;">
                 </div>
                 <div class="order-1 lg:order-2" data-aos="fade-left">
                     <div class="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-4">

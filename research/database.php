@@ -59,12 +59,12 @@ try {
     if ($type === 'all' || $type === 'funding') {
         $rows = fetchAll(
             "SELECT 'funding' AS record_type, title, organization AS subtitle,
-                    type AS meta1,
-                    CONCAT('Deadline: ', DATE_FORMAT(COALESCE(deadline_date, deadline), '%b %d, %Y')) AS meta2,
+                    status AS meta1,
+                    CONCAT('Deadline: ', DATE_FORMAT(deadline, '%b %d, %Y')) AS meta2,
                     application_link AS link_ref, 0 AS citations
              FROM funding_opportunities WHERE status IN ('active','upcoming')
              AND (:q1 = '' OR title LIKE :q2 OR organization LIKE :q3)
-             ORDER BY COALESCE(deadline_date, deadline) ASC",
+             ORDER BY deadline ASC",
             ['q1'=>$q,'q2'=>$like,'q3'=>$like]
         );
         $results = array_merge($results, array_map(fn($r) => array_merge($r, ['_order' => 3]), $rows ?? []));

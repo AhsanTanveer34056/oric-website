@@ -4,15 +4,16 @@ include '../includes/header.php';
 include '../includes/navbar.php';
 
 $startups = [
-    ['name' => 'AgriTech Solutions', 'founder' => 'Dr. Tariq Mehmood', 'focus' => 'Smart irrigation systems', 'status' => 'Incubated', 'funding' => 'Seed'],
-    ['name' => 'BioCure Pakistan',   'founder' => 'Dr. Sarah Ahmad',   'focus' => 'Biological pest control', 'status' => 'Graduated', 'funding' => 'Series A'],
-    ['name' => 'CropAI',             'founder' => 'Dr. Nadia Hassan',  'focus' => 'AI-based crop monitoring','status' => 'Incubated', 'funding' => 'Pre-seed'],
-    ['name' => 'DairyTech',          'founder' => 'Dr. Saima Akram',   'focus' => 'Dairy farm management',   'status' => 'Incubated', 'funding' => 'Seed'],
+    ['name' => 'AgriTech Solutions', 'founder' => 'Dr. Tariq Mehmood', 'focus' => 'Smart irrigation systems',  'status' => 'Incubated', 'funding' => 'Seed',     'description' => null, 'website' => null, 'image' => null],
+    ['name' => 'BioCure Pakistan',   'founder' => 'Dr. Sarah Ahmad',   'focus' => 'Biological pest control',   'status' => 'Graduated', 'funding' => 'Series A', 'description' => null, 'website' => null, 'image' => null],
+    ['name' => 'CropAI',             'founder' => 'Dr. Nadia Hassan',  'focus' => 'AI-based crop monitoring',  'status' => 'Incubated', 'funding' => 'Pre-seed', 'description' => null, 'website' => null, 'image' => null],
+    ['name' => 'DairyTech',          'founder' => 'Dr. Saima Akram',   'focus' => 'Dairy farm management',     'status' => 'Incubated', 'funding' => 'Seed',     'description' => null, 'website' => null, 'image' => null],
 ];
 
 try {
     $rows = fetchAll(
-        "SELECT name, founder, focus, status, funding_stage AS funding
+        "SELECT name, founder, focus, status, funding_stage AS funding,
+                description, website, image
          FROM startups WHERE is_active = 1
          ORDER BY sort_order ASC, id DESC"
     );
@@ -93,9 +94,11 @@ try {
                     'Alumni'    => 'bg-purple-100 text-purple-800',
                 ][$startup['status']] ?? 'bg-gray-100 text-gray-700';
                 $fundingClass = [
-                    'Pre-seed' => 'bg-gray-50 text-gray-600',
-                    'Seed'     => 'bg-amber-50 text-amber-700',
-                    'Series A' => 'bg-blue-50 text-blue-700',
+                    'Pre-seed'   => 'bg-gray-50 text-gray-600',
+                    'Seed'       => 'bg-amber-50 text-amber-700',
+                    'Series A'   => 'bg-blue-50 text-blue-700',
+                    'Series B'   => 'bg-indigo-50 text-indigo-700',
+                    'Bootstrapped' => 'bg-green-50 text-green-700',
                 ][$startup['funding']] ?? 'bg-gray-50 text-gray-600';
                 $startupGradient = [
                     'Incubated' => 'from-green-600 to-green-500',
@@ -109,22 +112,37 @@ try {
                 ][$startup['status']] ?? 'fa-lightbulb';
                 ?>
                 <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all flex flex-col overflow-hidden" data-aos="fade-up" data-aos-delay="<?php echo ($index + 1) * 100; ?>">
+                    <?php if (!empty($startup['image'])): ?>
+                    <img src="../admin/public/storage/<?php echo htmlspecialchars($startup['image']); ?>"
+                         alt="<?php echo htmlspecialchars($startup['name']); ?>"
+                         class="w-full h-40 object-cover">
+                    <?php else: ?>
                     <div class="h-28 bg-gradient-to-r <?php echo $startupGradient; ?> flex flex-col items-center justify-center">
                         <i class="fas <?php echo $startupIcon; ?> text-white/70 text-3xl mb-2"></i>
                         <p class="text-white/90 text-xs font-semibold tracking-wide uppercase"><?php echo htmlspecialchars($startup['funding']); ?> Stage</p>
                     </div>
+                    <?php endif; ?>
                     <div class="p-6 flex-1">
                         <div class="flex items-start justify-between mb-3">
                             <span class="<?php echo $startupStatusClass; ?> px-3 py-1 rounded-full text-xs font-semibold"><?php echo htmlspecialchars($startup['status']); ?></span>
                             <span class="<?php echo $fundingClass; ?> px-2.5 py-1 rounded-full text-xs font-medium border"><?php echo htmlspecialchars($startup['funding']); ?></span>
                         </div>
                         <h3 class="text-xl font-bold text-gray-800 mb-1 font-poppins"><?php echo htmlspecialchars($startup['name']); ?></h3>
-                        <p class="text-gray-600 text-sm mb-3"><?php echo htmlspecialchars($startup['focus']); ?></p>
+                        <p class="text-gray-600 text-sm mb-2"><?php echo htmlspecialchars($startup['focus']); ?></p>
+                        <?php if (!empty($startup['description'])): ?>
+                        <p class="text-gray-500 text-sm mb-3 leading-relaxed"><?php echo htmlspecialchars(substr($startup['description'], 0, 100)); ?><?php echo strlen($startup['description']) > 100 ? '...' : ''; ?></p>
+                        <?php endif; ?>
                         <p class="text-sm text-gray-500"><i class="fas fa-user mr-1.5 text-gray-400"></i><?php echo htmlspecialchars($startup['founder']); ?></p>
                     </div>
-                    <div class="px-6 pb-5">
+                    <div class="px-6 pb-5 flex gap-2">
+                        <?php if (!empty($startup['website'])): ?>
+                        <a href="<?php echo htmlspecialchars($startup['website']); ?>" target="_blank" rel="noopener"
+                           class="flex-1 border border-gray-300 text-gray-600 py-2 rounded-lg text-center hover:bg-gray-50 transition text-sm font-medium">
+                            <i class="fas fa-globe mr-1.5"></i>Website
+                        </a>
+                        <?php endif; ?>
                         <a href="../contact.php?subject=<?php echo urlencode('Startup Inquiry: ' . $startup['name']); ?>"
-                           class="block w-full border border-green-700 text-green-700 py-2 rounded-lg text-center hover:bg-green-700 hover:text-white transition text-sm font-medium">
+                           class="flex-1 border border-green-700 text-green-700 py-2 rounded-lg text-center hover:bg-green-700 hover:text-white transition text-sm font-medium">
                             <i class="fas fa-envelope mr-1.5"></i>Get in Touch
                         </a>
                     </div>

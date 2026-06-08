@@ -2,6 +2,22 @@
 $page_title = 'IP Management';
 include '../includes/header.php';
 include '../includes/navbar.php';
+
+$ipStats = ['filed' => '50+', 'granted' => '20', 'licensed' => '12', 'copyrights' => '200+'];
+try {
+    $row = fetchOne(
+        "SELECT
+            COUNT(*) AS filed,
+            SUM(patent_status = 'Granted') AS granted,
+            SUM(patent_status = 'Commercialized') AS licensed
+         FROM patents"
+    );
+    if ($row) {
+        $ipStats['filed']    = $row['filed']   ?: '0';
+        $ipStats['granted']  = $row['granted'] ?: '0';
+        $ipStats['licensed'] = $row['licensed'] ?: '0';
+    }
+} catch (Exception $e) { /* use hardcoded fallback */ }
 ?>
 
 <main id="main-content">
@@ -29,19 +45,19 @@ include '../includes/navbar.php';
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div class="text-center" data-aos="fade-up" data-aos-delay="100">
-                    <div class="text-3xl font-bold text-green-700">50+</div>
+                    <div class="text-3xl font-bold text-green-700"><?php echo htmlspecialchars($ipStats['filed']); ?></div>
                     <p class="text-gray-600 text-sm">Patents Filed</p>
                 </div>
                 <div class="text-center" data-aos="fade-up" data-aos-delay="200">
-                    <div class="text-3xl font-bold text-blue-700">20</div>
+                    <div class="text-3xl font-bold text-blue-700"><?php echo htmlspecialchars($ipStats['granted']); ?></div>
                     <p class="text-gray-600 text-sm">Patents Granted</p>
                 </div>
                 <div class="text-center" data-aos="fade-up" data-aos-delay="300">
-                    <div class="text-3xl font-bold text-purple-700">12</div>
+                    <div class="text-3xl font-bold text-purple-700"><?php echo htmlspecialchars($ipStats['licensed']); ?></div>
                     <p class="text-gray-600 text-sm">Active Licenses</p>
                 </div>
                 <div class="text-center" data-aos="fade-up" data-aos-delay="400">
-                    <div class="text-3xl font-bold text-amber-700">200+</div>
+                    <div class="text-3xl font-bold text-amber-700"><?php echo htmlspecialchars($ipStats['copyrights']); ?></div>
                     <p class="text-gray-600 text-sm">Copyrights Registered</p>
                 </div>
             </div>
@@ -144,7 +160,6 @@ include '../includes/navbar.php';
             </div>
         </div>
     </section>
-</main>
 
     <!-- IP Process Timeline -->
     <section class="content-section bg-white" aria-label="IP Filing Process">
@@ -211,3 +226,4 @@ include '../includes/navbar.php';
 </main>
 
 <?php include '../includes/footer.php'; ?>
+

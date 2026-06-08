@@ -57,12 +57,8 @@ include '../includes/navbar.php';
                 </div>
                 <div data-aos="fade-left">
                     <div class="relative">
-                        <div class="rounded-xl shadow-lg w-full overflow-hidden" style="background: linear-gradient(135deg, #14532d 0%, #16a34a 60%, #bbf7d0 100%); min-height: 320px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem; padding:2rem;">
-                            <div style="width:80px;height:80px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
-                                <i class="fas fa-university" style="font-size:2.5rem;color:rgba(255,255,255,0.8);"></i>
-                            </div>
-                            <p style="color:rgba(255,255,255,0.7);font-size:0.875rem;text-align:center;">UAF ORIC</p>
-                        </div>
+                        <img src="../assets/images/about-oric/about-home.jpg" alt="UAF ORIC Campus"
+                             class="rounded-xl shadow-lg w-full object-cover" style="max-height:380px;">
                         <div class="absolute -bottom-6 -left-6 bg-green-700 text-white p-6 rounded-xl shadow-lg">
                             <div class="text-3xl font-bold">15+</div>
                             <div class="text-sm text-green-100">Years of Excellence</div>

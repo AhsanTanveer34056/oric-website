@@ -50,6 +50,16 @@ $patents = [
         'technology' => 'Animal Nutrition'
     ],
 ];
+$pStats = ['total'=>0,'granted'=>0,'published'=>0,'examination'=>0];
+try {
+    $ps = fetchOne("SELECT COUNT(*) AS total,
+        SUM(patent_status='Granted') AS granted,
+        SUM(patent_status='Published') AS published,
+        SUM(patent_status='Under Examination') AS examination
+        FROM patents");
+    if ($ps) $pStats = ['total'=>(int)$ps['total'],'granted'=>(int)$ps['granted'],'published'=>(int)$ps['published'],'examination'=>(int)$ps['examination']];
+} catch (Exception $e) {}
+
 try {
     $rows = fetchAll(
         "SELECT title, inventors, patent_no, filing_date, patent_status AS status, technology
@@ -97,19 +107,19 @@ try {
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div class="text-center" data-aos="fade-up" data-aos-delay="100">
-                    <div class="text-3xl font-bold text-green-700">50+</div>
+                    <div class="text-3xl font-bold text-green-700"><?php echo $pStats['total'] ?: '50'; ?>+</div>
                     <p class="text-gray-600 text-sm">Total Patents</p>
                 </div>
                 <div class="text-center" data-aos="fade-up" data-aos-delay="200">
-                    <div class="text-3xl font-bold text-blue-700">20</div>
+                    <div class="text-3xl font-bold text-blue-700"><?php echo $pStats['granted'] ?: '20'; ?></div>
                     <p class="text-gray-600 text-sm">Granted</p>
                 </div>
                 <div class="text-center" data-aos="fade-up" data-aos-delay="300">
-                    <div class="text-3xl font-bold text-purple-700">15</div>
+                    <div class="text-3xl font-bold text-purple-700"><?php echo $pStats['published'] ?: '15'; ?></div>
                     <p class="text-gray-600 text-sm">Published</p>
                 </div>
                 <div class="text-center" data-aos="fade-up" data-aos-delay="400">
-                    <div class="text-3xl font-bold text-amber-700">15</div>
+                    <div class="text-3xl font-bold text-amber-700"><?php echo $pStats['examination'] ?: '15'; ?></div>
                     <p class="text-gray-600 text-sm">Under Examination</p>
                 </div>
             </div>
@@ -125,6 +135,8 @@ try {
                 <button class="patent-filter-btn px-6 py-2 bg-white text-gray-700 rounded-full font-medium hover:bg-green-50 transition border" data-filter="granted">Granted</button>
                 <button class="patent-filter-btn px-6 py-2 bg-white text-gray-700 rounded-full font-medium hover:bg-green-50 transition border" data-filter="published">Published</button>
                 <button class="patent-filter-btn px-6 py-2 bg-white text-gray-700 rounded-full font-medium hover:bg-green-50 transition border" data-filter="filed">Filed</button>
+                <button class="patent-filter-btn px-6 py-2 bg-white text-gray-700 rounded-full font-medium hover:bg-green-50 transition border" data-filter="under examination">Under Examination</button>
+                <button class="patent-filter-btn px-6 py-2 bg-white text-gray-700 rounded-full font-medium hover:bg-green-50 transition border" data-filter="commercialized">Commercialized</button>
             </div>
 
             <!-- Patents Table -->

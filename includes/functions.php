@@ -176,12 +176,12 @@ function truncate($text, $length = 100, $suffix = '...') {
 function getUpcomingDeadlines($limit = 5) {
     try {
         $results = fetchAll(
-            "SELECT title, description, DATEDIFF(COALESCE(deadline_date, deadline), CURDATE()) as days, type
+            "SELECT title, description, DATEDIFF(deadline, CURDATE()) AS days
              FROM funding_opportunities
-             WHERE COALESCE(deadline_date, deadline) >= CURDATE()
-             ORDER BY COALESCE(deadline_date, deadline) ASC
+             WHERE deadline >= CURDATE() AND status IN ('active','upcoming')
+             ORDER BY deadline ASC
              LIMIT :limit",
-            ['limit' => $limit]
+            [':limit' => $limit]
         );
         if (!empty($results)) {
             return $results;
@@ -347,7 +347,7 @@ function getEventsByType(string $type, int $limit = 20): array
     try {
         $rows = fetchAll(
             "SELECT title, event_date AS date, start_time AS time, venue,
-                    seats, registered, status, description, image
+                    seats, registered, status, description, image, type
              FROM events
              WHERE type = :type
              ORDER BY event_date DESC
@@ -389,7 +389,7 @@ function normalizeEventRow(array $r): array
         'image'       => $r['image'] ?? '',
         'speaker'     => '',
         'instructor'  => '',
-        'type'        => 'General',
+        'type'        => $r['type'] ?? 'General',
     ];
 }
 
@@ -405,10 +405,11 @@ function getAnnouncements(int $limit = 20): array
     try {
         $rows = fetchAll(
             "SELECT title, publish_date AS date, type AS category,
-                    SUBSTRING(content, 1, 250) AS excerpt
+                    SUBSTRING(content, 1, 250) AS excerpt,
+                    NULL AS deadline, image, featured
              FROM news_announcements
              WHERE status = 'published'
-             ORDER BY publish_date DESC
+             ORDER BY featured DESC, publish_date DESC
              LIMIT :limit",
             [':limit' => $limit]
         );
@@ -419,7 +420,9 @@ function getAnnouncements(int $limit = 20): array
                     'date'     => $r['date'],
                     'category' => ucfirst($r['category'] ?? 'General'),
                     'excerpt'  => $r['excerpt'] ?? '',
-                    'deadline' => null,
+                    'deadline' => $r['deadline'] ?? null,
+                    'image'    => $r['image'] ?? null,
+                    'featured' => !empty($r['featured']),
                 ];
             }, $rows);
         }

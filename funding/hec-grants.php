@@ -14,6 +14,8 @@ try {
         "SELECT title AS name, description, deadline, budget, organization,
                 application_link, status
          FROM funding_opportunities
+         WHERE status IN ('active','upcoming')
+         AND (organization LIKE '%HEC%' OR organization LIKE '%Higher Education%')
          ORDER BY deadline ASC LIMIT 20"
     );
     if (!empty($rows)) {
