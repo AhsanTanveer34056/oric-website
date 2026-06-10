@@ -31,7 +31,7 @@ $current_dir = basename(dirname($_SERVER['PHP_SELF']));
 
                 <!-- About ORIC -->
                 <div class="dropdown">
-                    <a href="<?php echo getBaseUrl(); ?>about-oric/index.php" class="nav-link group focus-visible <?php echo $current_dir == 'about-oric' ? 'active' : ''; ?>">
+                    <a href="<?php echo getBaseUrl(); ?>about-oric/index.php" class="nav-link group focus-visible whitespace-nowrap <?php echo $current_dir == 'about-oric' ? 'active' : ''; ?>">
                         <i class="fas fa-info-circle mr-2" aria-hidden="true"></i>
                         <span>About ORIC</span>
                         <i class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180" aria-hidden="true"></i>
